@@ -33,9 +33,11 @@ export default function GameScreen({
     }
   });
 
-  useSubscription('/user/game', (message) => {
+  useSubscription('/user/queue/notifications', (message) => {
     const data = JSON.parse(message.body);
-    updateFromJson(data);
+    if (data.status === 'start') {
+      updateFromJson(data);
+    }
   });
 
   const toggleJoinUrl = () => {
