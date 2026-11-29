@@ -118,14 +118,14 @@ Small performance optimisation,nr,11/06/2010
 ,,
 Fix JS and allow better debugging,x,11/06/2010
 ,,
-Use Stack namespace,,11/06/2010
+Use Stack namespace,nr,11/06/2010
 ,,
-Remove useless use statement,,11/06/2010
+Remove useless use statement,nr,11/06/2010
 ,,
-Add phpunit configuration,,11/06/2010
+Add phpunit configuration,nr,11/06/2010
 ,,
-Add Stack unit tests,,11/06/2010
+Add Stack unit tests,nr,11/06/2010
 ,,
-Use Stack to feed ajax sockets,,11/06/2010
+Use Stack to feed ajax sockets,x,11/06/2010
 ,,
 Introduce piece cemetery,,11/06/2010

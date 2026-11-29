@@ -1,22 +1,63 @@
 import Player from "@/entities/player";
 import Piece from "@/entities/piece";
 import CloneContext from "@/entities/cloneContext";
+import Generator from "@/chess/generator";
 import { useReducer } from "react";
 
 function clonePlayer(player: Player): { player: Player; context: CloneContext } {
     const context = new CloneContext();
-    return { player: player.clone(context), context };
+    const clone = player.clone(context);
+    clone.game.board.compile();
+    return { player: clone, context };
 }
 
-function killPiece(state: Player, piece: Piece): Player {
-    if (piece.getGame() !== state.game || !piece.player.pieces?.includes(piece)) return state;
+function killPiece(state: Player, key: string): Player {
+    const piece = state.game.board.getPieceByKey(key);
+    if (piece?.getGame() !== state.game || !piece.player.pieces?.includes(piece)) return state;
+
+    return removePieceFromBoard(state, key);
+}
+
+function removePieceFromBoard(state: Player, key: string): Player {
+    const { player: nextState, context } = clonePlayer(state);
+    const board = nextState.game.board;
+    const piece = board.getPieceByKey(key);
+    if (!piece) return state;
+    const owner = piece.player;
+    owner.pieces = owner.pieces.filter(ownedPiece => ownedPiece !== piece);
+    board.compile();
+    return nextState;
+}
+
+function promotePawn(state: Player, toPiece: string, key: string): Player {
+    const promotionType = toPiece.toLowerCase();
+    if (!['queen', 'rook', 'bishop', 'knight'].includes(promotionType)) return state;
+
+    const PieceClass = Object.entries(Generator.types).find(
+        ([type]) => type.toLowerCase() === promotionType
+    )?.[1] as (new (x: number, y: number) => Piece) | undefined;
+    const board = state.game.board;
+    const pawn = board.getPieceByKey(key);
+
+    if (!PieceClass) {
+        return state;
+    }
 
     const { player: nextState, context } = clonePlayer(state);
-    const nextPiece = context.get(piece) as Piece | undefined;
-    if (!nextPiece) return state;
-    const owner = nextPiece.player;
-    owner.pieces = owner.pieces.filter(ownedPiece => ownedPiece !== nextPiece);
-    nextState.game.board.compile();
+    const nextBoard = nextState.game.board;
+    const nextPawn = context.get(pawn) as Piece | undefined;
+    const nextSquare = nextBoard.getSquareByKey(key);
+
+    if (!nextPawn || !nextSquare) return state;
+
+    const owner = nextPawn.player;
+    owner.pieces = owner.pieces.filter(piece => piece !== nextPawn);
+
+    const promotedPiece = new PieceClass(nextSquare.x, nextSquare.y);
+    promotedPiece.player = owner;
+    owner.pieces = [...owner.pieces, promotedPiece];
+    nextBoard.compile();
+
     return nextState;
 }
 
@@ -49,9 +90,14 @@ function playerReducer(state: Player | undefined, action: { type: string; payloa
             return nextState;
         case 'KILL_PIECE': {
             if (!state) return state;
-            const piece = action.payload?.piece as Piece | undefined;
-            if (!piece) return state;
-            return killPiece(state, piece);
+            return killPiece(state, action.payload?.key);
+        }
+        case 'PROMOTE_PAWN': {
+            if (!state) return state;
+            const toPiece = action.payload?.toPiece;
+            const key = action.payload?.key;
+            if (typeof toPiece !== 'string' || typeof key !== 'string') return state;
+            return promotePawn(state, toPiece, key);
         }
         case 'SET_PLAYER':
             return action.payload as Player;
@@ -67,8 +113,12 @@ export function usePlayerReducer(state?: Player | undefined) {
         dispatch({ type: 'MOVE_PIECE', payload: { fromKey: from, toKey: to } });
     };
 
-    const killPiece = (piece: Piece) => {
-        dispatch({ type: 'KILL_PIECE', payload: { piece } });
+    const killPiece = (key: string) => {
+        dispatch({ type: 'KILL_PIECE', payload: { key } });
+    };
+
+    const promotePawn = (key: string, toPiece: string) => {
+        dispatch({ type: 'PROMOTE_PAWN', payload: { key, toPiece } });
     };
 
     const setPlayer = (player: Player | undefined) => {
@@ -80,6 +130,7 @@ export function usePlayerReducer(state?: Player | undefined) {
         actions: {
             movePiece,
             killPiece,
+            promotePawn,
             setPlayer
         }
     };

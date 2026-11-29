@@ -25,7 +25,6 @@ export default class Board {
         clone._game = this._game.clone(context);
         clone._squares = new Map([...this._squares].map(([key, square]) => [key, square.clone(context)]));
         clone.pieces = {};
-        clone.compile();
         return clone;
     }
 

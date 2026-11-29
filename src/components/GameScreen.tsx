@@ -16,7 +16,7 @@ export default function GameScreen({
 
   const t = useTranslations();
 
-  const { player, actions: { movePiece, killPiece } } = usePlayer();
+  const { player, actions: { movePiece, killPiece, promotePawn } } = usePlayer();
 
   const isStarted = player?.game.isStarted;
   const isFinished = player?.game.isFinished;
@@ -58,9 +58,18 @@ export default function GameScreen({
 
   const displayEvents = (events: EventData[]) => {
     for (const event of events) {
-      switch (event.action) {
-        case 'piece_move':
+      switch (event.type) {
+        case 'move':
           movePiece(event.from!, event.to!);
+          break;
+        case 'promotion':
+          promotePawn(event.key!, event.toPiece!);
+          break;
+        case 'castling':
+          movePiece(event.rook!, event.rookTo!);
+          break;
+        case 'enpassant':
+          killPiece(event.killed!);
       }
     }
   };
@@ -103,9 +112,14 @@ export default function GameScreen({
   };
 
   type EventData = {
-    action: string;
+    type: string;
     from?: string;
-    to?: string
+    to?: string;
+    key?: string;
+    toPiece?: string;
+    rook?: string;
+    rookTo?: string;
+    killed?: string;
   };
 
 
