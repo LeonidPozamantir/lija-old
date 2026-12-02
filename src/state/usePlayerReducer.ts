@@ -25,6 +25,7 @@ function removePieceFromBoard(state: Player, key: string): Player {
     if (!piece) return state;
     const owner = piece.player;
     owner.pieces = owner.pieces.filter(ownedPiece => ownedPiece !== piece);
+    piece.isDead = true;
     board.compile();
     return nextState;
 }

@@ -1,11 +1,9 @@
 import Piece from "@/entities/piece";
-import King from "@/entities/Piece/king";
 import Player from "@/entities/player";
 import Square from "@/entities/square";
 import { useState } from "react";
 import Promotion from "./Promotion";
 import { MoveData } from "./GameScreen";
-import { usePlayer } from "@/state/usePlayer";
 
 export default function Board({
   player,

@@ -10,6 +10,7 @@ export default abstract class Piece {
     private _board: Board;
     private _x: number;
     private _y: number;
+    private _isDead: boolean = false;
     private _hash: string;
 
     constructor(x: number, y: number) {
@@ -37,6 +38,14 @@ export default abstract class Piece {
 
     public isClass(className: string): boolean {
         return this.getClass() === className;
+    }
+
+    get isDead(): boolean {
+        return this._isDead;
+    }
+
+    set isDead(isDead: boolean) {
+        this._isDead = isDead;
     }
 
     get player() {

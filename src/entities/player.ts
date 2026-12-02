@@ -37,6 +37,10 @@ export default class Player {
         return this.game.hash + this._hash;
     }
 
+    public getDeadPieces(): Piece[] {
+        return this._pieces?.filter(piece => piece.isDead) || [];
+    }
+
     get color(): string {
         return this._color;
     }
