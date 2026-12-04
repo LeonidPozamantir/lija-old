@@ -64,18 +64,6 @@ div.lija_square.droppable-hover:hover div.ljsi {
   background: url(/images/over3.png) top left no-repeat;
 }
 
-div.lija_square span.human_pos {
-  position: absolute;
-  margin: 0 0 0 2px;
-  font-size: 10px;
-}
-div.lija_square.white span.human_pos {
-  color: #ccc;
-}
-div.lija_square.black span.human_pos {
-  color: #fff;
-}
-
 div.lija_piece {
   position: absolute;
   width: 64px;
@@ -83,7 +71,7 @@ div.lija_piece {
   background-image: url(/images/piece/sprite.png);
 }
 
-.my_turn div.lija_piece.ui-draggable {
+div.my_turn div.lija_piece.ui-draggable {
   cursor: move;
 }
 
@@ -186,33 +174,50 @@ div.lija_board_wrap {
   margin-right: 25px;
 }
 
-div.lija_player_white #s18,
-div.lija_player_black #s81 {
+div.lija_player_white #a8,
+div.lija_player_black #h1 {
   border-radius-topleft: 4px;
   -moz-border-radius-topleft: 4px;
   -webkit-border-radius: 4px 0 0 0;
 }
 
-div.lija_player_white #s88,
-div.lija_player_black #s11 {
+div.lija_player_white #h8,
+div.lija_player_black #a1 {
   border-radius-topright: 4px;
   -moz-border-radius-topright: 4px;
   -webkit-border-radius: 0 4px 0 0;
 }
 
-div.lija_player_white #s11,
-div.lija_player_black #s88 {
+div.lija_player_white #a1,
+div.lija_player_black #h8 {
   border-radius-bottomleft: 4px;
   -moz-border-radius-bottomleft: 4px;
   -webkit-border-radius-bottomleft: 4px;
   -webkit-border-radius-bottomright: 0 0 0 4px;
 }
 
-div.lija_player_white #s81,
-div.lija_player_black #s18 {
+div.lija_player_white #h1,
+div.lija_player_black #a8 {
   border-radius-bottomright: 4px;
   -moz-border-radius-bottomright: 4px;
   -webkit-border-radius: 0 0 4px 0;
+}
+
+div.lija_join_url, div.lija_permalink {
+    background: none;
+    border: none;
+    margin: 1em 0 0 0;
+}
+
+div.lija_join_url span, div.lija_permalink span {
+    display: block;
+    padding: 0.5em;
+    background: #fff;
+    margin-top: 1em;
+    border: 1px solid #D4D4D4;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
 }
 
 div.lija_table_wrap {
@@ -235,6 +240,7 @@ div.lija_table {
   -webkit-border-radius: 4px;
   height: auto;
   border: none;
+  padding: 10px;
 }
 
 div.lija_table_not_started {
@@ -246,13 +252,26 @@ div.lija_table_not_started {
 }
 
 div.lija_separator {
-  border-color: #ddd;
-  box-shadow: 0 0 1px #fff;
-  -moz-box-shadow: 0 0 1px #fff;
-  -webkit-box-shadow: 0 0 1px #fff;
+    margin: 10px 0;
+    border-bottom: 1px solid #ddd;
 }
 
-div.lija_table .button {
+div.lija_control {
+  margin-top: 20px;
+  color: #888;
+  font-size: 90%;
+}
+div.lija_control a.lija_permalink_toggle {
+  float: left;
+}
+div.lija_control a.lija_resign {
+  float: right;
+}
+div.lija_control div.lija_permalink {
+  margin-top: 1em;
+}
+
+div.lija_table .lija_button {
   margin: 2.5em 1em 0 1em;
   font-size: 1.5em;
   display: block;
@@ -269,51 +288,60 @@ div.lija_table .button {
   text-align: center;
 }
 
-div.lija_table .button:hover {
+div.lija_table .lija_button:hover {
   background: #F0F0F0;
   background: #fff;
 }
 
-div.lija_join_url, div.lija_permalink {
-  background: none;
-  border: none;
-  margin: 1em 0 0 0;
+div.lija_current_player {
+    height: 64px;
+}
+div.lija_current_player div.lija_player {
+    position: absolute;
+    display: none;
+}
+div.lija_current_player div.lija_player div.lija_piece {
+    top: 0;
+    left: 0;
+}
+div.lija_current_player div.lija_player p {
+    height: 64px;
+    line-height: 64px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #888;
+    margin: 0 0 0 64px;
 }
 
-div.lija_join_url span, div.lija_permalink span {
-  display: block;
-  padding: 0.5em;
-  background: #fff;
-  margin-top: 1em;
-  border: 1px solid #D4D4D4;
-  border-radius: 4px;
-  -moz-border-radius: 4px;
-  -webkit-border-radius: 4px;
+div.lija_table.finished .game_over {
+    font-size: 150%;
 }
 
-div.lija_current_player div.player p {
-  color: #888;
+div.lija_table.finished div.player {
+    display: block;
 }
 
+div.lija_cemetery {
+  height: 128px;
+    width: 320px;
+    position: absolute;
+    left: 0px;
+}
 div.lija_cemetery_top {
-  position: absolute;
-  top: 0;
-  left: 0px;
-  width: 315px;
+    top: 0;
+  margin-bottom: 10px;
 }
-
 div.lija_cemetery_bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0px;
-  width: 315px;
+    bottom: 0;
+  margin-top: 10px;
 }
 
-div.yescript {
-  text-align: center;
-  margin-left: 150px;
-  margin-top: 150px;
-  background: url(/images/gear128.png) bottom center no-repeat;
-  width: 200px;
-  height: 150px;
+div.lija_cemetery div {
+  display: block;
+  float: left;
+  margin-right: -24px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+  position: relative;
 }

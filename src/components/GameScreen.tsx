@@ -7,6 +7,7 @@ import api from "@/lib/api";
 import { usePlayer } from "@/state/usePlayer";
 import { useSubscription } from "react-stomp-hooks";
 import { useRouter } from "next/navigation";
+import Cemetery from "./Cemetery";
 
 export default function GameScreen({
   playerPageFlag = false
@@ -43,6 +44,10 @@ export default function GameScreen({
   const toggleJoinUrl = () => {
     if (isStarted) return;
     setJoinVisible(x => !x);
+  };
+
+  const resign = () => {
+    api.post(`/api/resign/${player?.getFullHash()}`);
   };
 
   const sendMoveRequest = async (moveData: MoveData) => {
@@ -133,8 +138,42 @@ export default function GameScreen({
         {!playerPageFlag && <Link href={`/${player.getOpponent()!.color}`} className="lija_exchange" title="Change position"></Link>}
       </div>
       <div className="lija_table_wrap">
-        <div className={`lija_table ${!playerPageFlag && 'lija_table_not_started'}`}>
-          {!playerPageFlag && (<>
+        {playerPageFlag 
+          ?
+          <>
+            <Cemetery player={player} position="top" />
+            <div className="lija_table">
+              <div className="lija_opponent">
+                {player.getOpponent()?.isAi ? 'Opponent is Crafty A.I.' : 'Human opponent'}
+              </div>
+              <div className="lija_separator" />
+              <div className="lija_current_player">
+                {player.isWhite() && isMyTurn && 
+                  <div className="lija_player white">
+                    <div className="lija_piece king white" />
+                    <p>{player.isWhite() ? 'Your turn' : 'Waiting for opponent'}</p>
+                  </div>
+                }
+                {player.isBlack() && isMyTurn && 
+                  <div className="lija_player black">
+                    <div className="lija_piece king black" />
+                    <p>{player.isBlack() ? 'Your turn' : 'Waiting for opponent'}</p>
+                  </div>
+                }
+              </div>
+              <div className="lija_control clearfix">
+                <a className="lija_permalink_toggle">Save</a>
+                <a className="lija_resign" title="Give up" onClick={resign}>Resign</a>
+              </div>
+              <div className="lija_permalink">
+                To continue later, keep this url:
+                <span>{`/player/${player.getFullHash()}`}</span>
+              </div>
+            </div>
+            <Cemetery player={player.getOpponent()} position="bottom" />
+          </>
+          : 
+          <div className="lija_table lija_table_not_started">
             <a onClick={toggleJoinUrl} className="lija_button lija_toggle_join_url">Play with a friend</a>
             {isJoinVisible &&
               <div className="lija_join_url">
@@ -145,8 +184,8 @@ export default function GameScreen({
                 </div>
               </div>
             }
-          </>)}
-        </div>
+          </div>
+        }
       </div>
     </div>
   );

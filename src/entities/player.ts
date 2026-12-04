@@ -8,6 +8,7 @@ export default class Player {
     private _color: string;
     private _game?: Game;
     private _pieces?: Piece[];
+    private _isAi: boolean = false;
 
     constructor(color: string) {
         this._color = color;
@@ -39,6 +40,14 @@ export default class Player {
 
     public getDeadPieces(): Piece[] {
         return this._pieces?.filter(piece => piece.isDead) || [];
+    }
+
+    get isAi(): boolean {
+        return this._isAi;
+    }
+
+    set isAi(value: boolean) {
+        this._isAi = value;
     }
 
     get color(): string {

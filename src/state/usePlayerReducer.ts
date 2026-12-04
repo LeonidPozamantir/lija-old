@@ -23,8 +23,6 @@ function removePieceFromBoard(state: Player, key: string): Player {
     const board = nextState.game.board;
     const piece = board.getPieceByKey(key);
     if (!piece) return state;
-    const owner = piece.player;
-    owner.pieces = owner.pieces.filter(ownedPiece => ownedPiece !== piece);
     piece.isDead = true;
     board.compile();
     return nextState;
@@ -83,8 +81,7 @@ function playerReducer(state: Player | undefined, action: { type: string; payloa
             if (capturedPiece) {
                 const nextCapturedPiece = context.get(capturedPiece) as Piece | undefined;
                 if (!nextCapturedPiece) return state;
-                const owner = nextCapturedPiece.player;
-                owner.pieces = owner.pieces.filter(ownedPiece => ownedPiece !== nextCapturedPiece);
+                nextCapturedPiece.isDead = true;
             }
             nextPiece.moveTo(destination.x, destination.y);
             nextBoard.compile();

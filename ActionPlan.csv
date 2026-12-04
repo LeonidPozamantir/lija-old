@@ -129,3 +129,23 @@ Add Stack unit tests,nr,11/06/2010
 Use Stack to feed ajax sockets,x,11/06/2010
 ,,
 Introduce piece cemetery,x,11/06/2010
+,,
+Complete and reformat routing.yml,nr,12/06/2010
+,,
+Work on GUI,x,12/06/2010
+,,
+Implement some GUI chess events,,12/06/2010
+,,
+"Add forsythe exporter and lexer, and Crafty AI server",,12/06/2010
+,,
+Allow to invite Ai,,12/06/2010
+,,
+Fix Crafty AI,,12/06/2010
+,,
+Remove MoveFilter class,,12/06/2010
+,,
+Restore ajax beat,,12/06/2010
+,,
+Update README and phpunit config,,12/06/2010
+,,
+Simplify socket protocol and fix some bugs,,12/06/2010

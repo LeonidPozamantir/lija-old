@@ -30,7 +30,7 @@ export default class Board {
 
     public compile() {
         this.pieces = {};
-        this.getPieces().forEach((piece) => {
+        this.getPieces().filter(p => !p.isDead).forEach((piece) => {
             this.pieces[piece.getSquareKey()] = piece;
         });
         Object.keys(this._game.players).forEach((color) => {

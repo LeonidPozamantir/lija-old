@@ -35,7 +35,8 @@ export default function Board({
   const [pendingMoveData, setPendingMoveData] = useState<MoveData | undefined>();
   const [showPromotion, setShowPromotion] = useState(false);
   
-  let squares = player.game.board?.squares;
+  const board = player.game.board;
+  let squares = board?.squares;
   if (player.isBlack()) {
     squares = new Map([...squares].reverse());
   }
@@ -127,29 +128,27 @@ export default function Board({
     return next;
   }
 
-  const game = player.game;
-
   const isMyTurn = () => !!options.possibleMoves;
 
   for (const [key, square] of squares) {
-    const piece = square.getPiece();
-    const check = checkSquareKey === square.key ? ' check' : '';
+    const piece = board.getPieceByKey(square.key);
+    
     const el = (
       <div key={square.key}
-        className={`lija_square ${square.color} ${check} ${droppableActive.has(square.key) ? 'droppable-active' : ''} ${droppableHover.has(square.key) ? 'droppable-hover' : ''}`}
+        className={`lija_square ${square.color} ${checkSquareKey === square.key ? ' check' : ''} 
+          ${droppableActive.has(square.key) ? 'droppable-active' : ''} ${droppableHover.has(square.key) ? 'droppable-hover' : ''}`}
         id={square.key}
         style={{ top: 64 * (8 - x), left: 64 * (y - 1) }}
         onClick={() => onSquareClick(square)}
         onPointerEnter={() => onSquarePointerEnter(square)}
         onPointerLeave={() => onSquarePointerLeave(square)}
       >
-        <div className="ljsi">
-          {piece && <div
-            className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()} ${pieceMoving === square.key ? 'moving' : ''}`}
-            id={piece.hash}
-          >
-          </div>}
-        </div>
+        <div className="ljsi"></div>
+        {piece && <div
+          className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()} ${pieceMoving === square.key ? 'moving' : ''}`}
+          id={piece.hash}
+        >
+        </div>}
       </div>
     );
     if (++x === 9) {

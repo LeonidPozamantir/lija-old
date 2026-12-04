@@ -1,24 +1,17 @@
-import Piece from "@/entities/piece";
 import Player from "@/entities/player";
-import Square from "@/entities/square";
-import { useState } from "react";
-import Promotion from "./Promotion";
-import { MoveData } from "./GameScreen";
 
-export default function Board({
+export default function Cemetery({
   player,
+  position
 }: Readonly<{
   player: Player,
+  position: string
 }>) {
 
-  const position = 'top'; // TODO!!!
-
-  return <div className={`lija_cemetery lija_cemetery_${position}`}>
-    <ul>
-      {player.getDeadPieces().map(piece => 
-        <li className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()}`}></li>
-      )}
-    </ul>
+  return <div className={`lija_cemetery lija_cemetery_${position} ${player.color}`}>
+    {player.getDeadPieces().map(piece => 
+      <div key={piece.hash} className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()}`}></div>
+    )}
   </div>
 };
 
