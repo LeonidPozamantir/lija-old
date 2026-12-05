@@ -29,7 +29,7 @@ export default function PlayerPage({
   useEffect(() => {
     stompClient?.publish({
       destination: '/app', 
-      body: JSON.stringify({ status: WebSocketMessageStatus.PLAY })
+      body: JSON.stringify({})
     });
   }, [stompClient])
 

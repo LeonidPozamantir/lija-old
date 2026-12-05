@@ -140,12 +140,12 @@ Implement some GUI chess events,x,12/06/2010
 ,,
 Allow to invite Ai,x,12/06/2010
 ,,
-Fix Crafty AI,,12/06/2010
+Fix Crafty AI,nr,12/06/2010
 ,,
-Remove MoveFilter class,,12/06/2010
+Remove MoveFilter class,nr,12/06/2010
 ,,
-Restore ajax beat,,12/06/2010
+Restore ajax beat,nr,12/06/2010
 ,,
-Update README and phpunit config,,12/06/2010
+Update README and phpunit config,nr,12/06/2010
 ,,
-Simplify socket protocol and fix some bugs,,12/06/2010
+Simplify socket protocol and fix some bugs,x,12/06/2010

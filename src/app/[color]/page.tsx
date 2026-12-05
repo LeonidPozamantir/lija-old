@@ -29,7 +29,7 @@ export default function Home({
   
       stompClient?.publish({
         destination: '/app',
-        body: JSON.stringify({ status: WebSocketMessageStatus.WAIT })
+        body: JSON.stringify({})
       });
       
     }, [stompClient]);

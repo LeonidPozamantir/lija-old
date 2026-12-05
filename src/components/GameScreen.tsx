@@ -30,16 +30,14 @@ export default function GameScreen({
 
   useSubscription('/user/queue/notifications', (message) => {
     const data = JSON.parse(message.body);
-    if (data.status === 'start') {
-      router.replace(data.url);
+    if (data.hash) {
+      router.replace('/player/' + data.hash);
     }
   });
 
   useSubscription('/user/queue/notifications', (message) => {
     const data = JSON.parse(message.body);
-    if (data.status === 'start') {
-      updateFromJson(data);
-    }
+    updateFromJson(data);
   });
 
   const toggleJoinUrl = () => {
@@ -72,7 +70,7 @@ export default function GameScreen({
           promotePawn(event.key!, event.toPiece!);
           break;
         case 'castling':
-          movePiece(event.rook!, event.rookTo!);
+          movePiece(event.from!, event.to!);
           break;
         case 'enpassant':
           killPiece(event.killed!);
@@ -122,8 +120,6 @@ export default function GameScreen({
     to?: string;
     key?: string;
     toPiece?: string;
-    rook?: string;
-    rookTo?: string;
     killed?: string;
   };
 

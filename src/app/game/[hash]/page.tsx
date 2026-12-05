@@ -40,7 +40,7 @@ export default function GamePage({
 
     stompClient.publish({
       destination: '/app',
-      body: JSON.stringify({ status: WebSocketMessageStatus.START, hash: playerInvited.getOpponent()?.getFullHash })
+      body: JSON.stringify({ hash: playerInvited.getOpponent()?.getFullHash })
     });
     messageSent.current = true;
 
