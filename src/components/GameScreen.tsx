@@ -24,6 +24,7 @@ export default function GameScreen({
 
   const [isJoinVisible, setJoinVisible] = useState(true);
   const [isMyTurn, setIsMyTurn] = useState<boolean>(true);
+  const [checkSquareKey, setCheckSquareKey] = useState<string>('');
 
   const router = useRouter();
 
@@ -75,6 +76,9 @@ export default function GameScreen({
           break;
         case 'enpassant':
           killPiece(event.killed!);
+          break;
+        case 'check':
+          setCheckSquareKey(event.key!);
       }
     }
   };
@@ -90,10 +94,6 @@ export default function GameScreen({
     }
 
   };
-
-  const checkSquareKey = (() => {
-    return 'e8'; // TODO
-  })();
 
 
   const [lijaData, setLijaData] = useState({

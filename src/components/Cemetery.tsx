@@ -10,7 +10,7 @@ export default function Cemetery({
 
   return <div className={`lija_cemetery lija_cemetery_${position} ${player.color}`}>
     {player.getDeadPieces().map(piece => 
-      <div key={piece.hash} className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()}`}></div>
+      <div key={piece.hash}><div className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()}`}></div></div>
     )}
   </div>
 };

@@ -23,6 +23,10 @@ export async function POST(request: Request) {
             {
                 type: 'enpassant',
                 killed: 'f7'
+            },
+            {
+                type: 'check',
+                key: 'e8'
             }
         ]
     });

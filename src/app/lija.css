@@ -336,12 +336,14 @@ div.lija_cemetery_bottom {
   margin-top: 10px;
 }
 
-div.lija_cemetery div {
+div.lija_cemetery > div {
   display: block;
   float: left;
   margin-right: -24px;
   width: 64px;
   height: 64px;
+}
+
+div.lija_cemetery div.lija_piece {
   opacity: 0.5;
-  position: relative;
 }
