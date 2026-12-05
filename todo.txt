@@ -10,4 +10,4 @@ game.js:
 
 main and game controller - saving game (new created and started) - later if needed
 
-Add captured piece to deads
+PlayerController -> inviteAiAction - later if needed
