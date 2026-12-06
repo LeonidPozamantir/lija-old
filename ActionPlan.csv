@@ -149,3 +149,49 @@ Restore ajax beat,nr,12/06/2010
 Update README and phpunit config,nr,12/06/2010
 ,,
 Simplify socket protocol and fix some bugs,x,12/06/2010
+,,
+Complete Play GUI,x,13/06/2010
+,,
+Upgrade Symfony,,13/06/2010
+,,
+Fix absolute urls,,13/06/2010
+,,
+Fix enpassant detection,,13/06/2010
+,,
+Fix promotion,,13/06/2010
+,,
+Add test controller,,13/06/2010
+,,
+Fix Ai promotion,,13/06/2010
+,,
+Add castling tests,,13/06/2010
+,,
+Fix king collision,,13/06/2010
+,,
+Fix mate,,13/06/2010
+,,
+More fixes for multiplayer game,,13/06/2010
+,,
+Implement AI level,,13/06/2010
+,,
+Add credits and increase ping delay,,13/06/2010
+,,
+Reduce number of javascript files,,13/06/2010
+,,
+Add contact email,,13/06/2010
+,,
+Optimize javascript performance,,13/06/2010
+,,
+Remove Piece hash,,13/06/2010
+,,
+Remove useless javascript,,13/06/2010
+,,
+Shorten css class,,13/06/2010
+,,
+Remove useless services,,13/06/2010
+,,
+Simplify configuration loading,,13/06/2010
+,,
+Improve performance by preloading Symfony core classes,,13/06/2010
+,,
+More performance optimizations,,13/06/2010

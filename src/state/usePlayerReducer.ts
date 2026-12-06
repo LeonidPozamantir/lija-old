@@ -97,8 +97,17 @@ function playerReducer(state: Player | undefined, action: { type: string; payloa
             if (typeof toPiece !== 'string' || typeof key !== 'string') return state;
             return promotePawn(state, toPiece, key);
         }
-        case 'SET_PLAYER':
+        case 'SET_PLAYER': {
             return action.payload as Player;
+        }
+        case 'RESIGN': {
+            if (!state) return state;
+            const { player: nextState } = clonePlayer(state);
+            nextState.game.isFinished = true;
+            const opponent = nextState.getOpponent();
+            if (opponent) opponent.isWinner = true;
+            return nextState;
+        }
         default:
             return state;
     }
@@ -123,13 +132,18 @@ export function usePlayerReducer(state?: Player | undefined) {
         dispatch({ type: 'SET_PLAYER', payload: player });
     };
 
+    const resign = () => {
+        dispatch({ type: 'RESIGN' });
+    };
+
     return {
         player,
         actions: {
             movePiece,
             killPiece,
             promotePawn,
-            setPlayer
+            setPlayer,
+            resign
         }
     };
 }

@@ -8,6 +8,7 @@ export default class Player {
     private _color: string;
     private _game?: Game;
     private _pieces?: Piece[];
+    private _isWinner: boolean = false;
     private _isAi: boolean = false;
 
     constructor(color: string) {
@@ -48,6 +49,14 @@ export default class Player {
 
     set isAi(value: boolean) {
         this._isAi = value;
+    }
+
+    get isWinner(): boolean {
+        return this._isWinner;
+    }
+
+    set isWinner(value: boolean) {
+        this._isWinner = value;
     }
 
     get color(): string {

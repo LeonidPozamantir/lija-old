@@ -91,6 +91,13 @@ export default class Game {
         return this.getPlayer('black');
     }
 
+    public getTurnPlayer(): Player | undefined {
+        if (this._turns % 2 === 0) {
+            return this.getPlayer('white');
+        }
+        return this.getPlayer('black');
+    }
+
     get creator(): Player | undefined {
         return this._creator;
     }
@@ -103,6 +110,11 @@ export default class Game {
 
     set creator(creator: Player | undefined) {
         this._creator = creator;
+    }
+
+    public getWinner(): Player | undefined {
+        if (this.getPlayer('white')?.isWinner) return this.getPlayer('white');
+        if (this.getPlayer('black')?.isWinner) return this.getPlayer('black');
     }
 
     get hash(): string {

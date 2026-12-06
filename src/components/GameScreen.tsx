@@ -8,6 +8,8 @@ import { usePlayer } from "@/state/usePlayer";
 import { useSubscription } from "react-stomp-hooks";
 import { useRouter } from "next/navigation";
 import Cemetery from "./Cemetery";
+import Table from "./Table";
+import TableEnd from "./TableEnd";
 
 export default function GameScreen({
   playerPageFlag = false
@@ -17,7 +19,7 @@ export default function GameScreen({
 
   const t = useTranslations();
 
-  const { player, actions: { movePiece, killPiece, promotePawn } } = usePlayer();
+  const { player, actions: { movePiece, killPiece, promotePawn, resign } } = usePlayer();
 
   const isStarted = player?.game.isStarted;
   const isFinished = player?.game.isFinished;
@@ -45,12 +47,13 @@ export default function GameScreen({
     setJoinVisible(x => !x);
   };
 
-  const resign = () => {
-    api.post(`/api/resign/${player?.getFullHash()}`);
-  };
-
   const sendMoveRequest = async (moveData: MoveData) => {
     const data = (await api.post<MoveReturnData>(`/api/move/${player?.getFullHash()}`, { data: { player: player?.getFullHash(), ...moveData } })).data;
+    updateFromJson(data);
+  };
+
+  const doResign = async () => {
+    const data = (await api.post(`/api/resign/${player?.getFullHash()}`)).data;
     updateFromJson(data);
   };
 
@@ -77,6 +80,10 @@ export default function GameScreen({
           break;
         case 'check':
           setCheckSquareKey(event.key!);
+          break;
+        case 'resign':
+          resign();
+          break;
       }
     }
   };
@@ -124,8 +131,6 @@ export default function GameScreen({
   };
 
 
-
-
   if (!player) return <></>;
   return (
     <div className={`lija_game clearfix lija_player_${player.color} ${isMyTurn ? 'my_turn' : ''}`}>
@@ -138,34 +143,7 @@ export default function GameScreen({
           ?
           <>
             <Cemetery player={player} position="top" />
-            <div className="lija_table">
-              <div className="lija_opponent">
-                {player.getOpponent()?.isAi ? 'Opponent is Crafty A.I.' : 'Human opponent'}
-              </div>
-              <div className="lija_separator" />
-              <div className="lija_current_player">
-                {player.isWhite() && isMyTurn && 
-                  <div className="lija_player white">
-                    <div className="lija_piece king white" />
-                    <p>{player.isWhite() ? 'Your turn' : 'Waiting for opponent'}</p>
-                  </div>
-                }
-                {player.isBlack() && isMyTurn && 
-                  <div className="lija_player black">
-                    <div className="lija_piece king black" />
-                    <p>{player.isBlack() ? 'Your turn' : 'Waiting for opponent'}</p>
-                  </div>
-                }
-              </div>
-              <div className="lija_control clearfix">
-                <a className="lija_permalink_toggle">Save</a>
-                <a className="lija_resign" title="Give up" onClick={resign}>Resign</a>
-              </div>
-              <div className="lija_permalink">
-                To continue later, keep this url:
-                <span>{`/player/${player.getFullHash()}`}</span>
-              </div>
-            </div>
+            {isFinished ? <TableEnd /> : <Table resign={doResign} />}
             <Cemetery player={player.getOpponent()} position="bottom" />
           </>
           : 

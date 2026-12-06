@@ -298,7 +298,7 @@ div.lija_current_player {
 }
 div.lija_current_player div.lija_player {
     position: absolute;
-    display: none;
+    /* display: none; */
 }
 div.lija_current_player div.lija_player div.lija_piece {
     top: 0;
