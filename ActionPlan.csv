@@ -152,13 +152,13 @@ Simplify socket protocol and fix some bugs,x,12/06/2010
 ,,
 Complete Play GUI,x,13/06/2010
 ,,
-Upgrade Symfony,,13/06/2010
+Upgrade Symfony,nr,13/06/2010
 ,,
-Fix absolute urls,,13/06/2010
+Fix absolute urls,nr,13/06/2010
 ,,
-Fix enpassant detection,,13/06/2010
+Fix enpassant detection,nr,13/06/2010
 ,,
-Fix promotion,,13/06/2010
+Fix promotion,x,13/06/2010
 ,,
 Add test controller,,13/06/2010
 ,,

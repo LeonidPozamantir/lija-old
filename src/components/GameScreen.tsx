@@ -64,11 +64,15 @@ export default function GameScreen({
   };
 
   const displayEvents = (events: EventData[]) => {
+    // move first
+    const moveEvent = events.find(event => event.type === 'move');
+    if (moveEvent) {
+      movePiece(moveEvent.from!, moveEvent.to!);
+      events = events.filter(event => event !== moveEvent);
+    }
+
     for (const event of events) {
       switch (event.type) {
-        case 'move':
-          movePiece(event.from!, event.to!);
-          break;
         case 'promotion':
           promotePawn(event.key!, event.toPiece!);
           break;
