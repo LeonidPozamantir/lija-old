@@ -160,19 +160,19 @@ Fix enpassant detection,nr,13/06/2010
 ,,
 Fix promotion,x,13/06/2010
 ,,
-Add test controller,,13/06/2010
+Add test controller,nr,13/06/2010
 ,,
-Fix Ai promotion,,13/06/2010
+Fix Ai promotion,nr,13/06/2010
 ,,
-Add castling tests,,13/06/2010
+Add castling tests,nr,13/06/2010
 ,,
-Fix king collision,,13/06/2010
+Fix king collision,nr,13/06/2010
 ,,
-Fix mate,,13/06/2010
+Fix mate,nr,13/06/2010
 ,,
-More fixes for multiplayer game,,13/06/2010
+More fixes for multiplayer game,nr,13/06/2010
 ,,
-Implement AI level,,13/06/2010
+Implement AI level,x,13/06/2010
 ,,
 Add credits and increase ping delay,,13/06/2010
 ,,

@@ -20,6 +20,8 @@ type PlayerData = {
     hash: string;
     color: string;
     pieces: PieceData[];
+    isAi: boolean;
+    aiLevel: number | undefined;
 };
 
 export type GameData = {
@@ -65,6 +67,8 @@ export default class Convertor {
         player.pieces = playerData.pieces.map((pieceData) =>
             this.createPiece(player, pieceData),
         );
+        player.isAi = playerData.isAi;
+        player.aiLevel = playerData.aiLevel;
 
         return player;
     }

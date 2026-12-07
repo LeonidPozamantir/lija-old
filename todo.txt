@@ -11,3 +11,5 @@ game.js:
 main and game controller - saving game (new created and started) - later if needed
 
 PlayerController -> inviteAiAction - later if needed
+
+game.js: add class "moved" to squares after move

@@ -10,6 +10,7 @@ export default class Player {
     private _pieces?: Piece[];
     private _isWinner: boolean = false;
     private _isAi: boolean = false;
+    private _aiLevel: number | undefined;
 
     constructor(color: string) {
         this._color = color;
@@ -37,6 +38,14 @@ export default class Player {
 
     public getFullHash() {
         return this.game.hash + this._hash;
+    }
+
+    get aiLevel(): number | undefined {
+        return this._aiLevel;
+    }
+
+    set aiLevel(value: number | undefined) {
+        this._aiLevel = value;
     }
 
     public getDeadPieces(): Piece[] {

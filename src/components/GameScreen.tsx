@@ -57,6 +57,10 @@ export default function GameScreen({
     updateFromJson(data);
   };
 
+  const changeAiLevel = (level: number) => {
+    api.post(`/api/ai_level/${player?.getFullHash()}`, {level});
+  }
+
   const updateFromJson = (data: MoveReturnData) => {
     setLijaData({ ...lijaData, possibleMoves: new Map(data.possibleMoves) });
     displayEvents(data.events);
@@ -147,7 +151,7 @@ export default function GameScreen({
           ?
           <>
             <Cemetery player={player} position="top" />
-            {isFinished ? <TableEnd /> : <Table resign={doResign} />}
+            {isFinished ? <TableEnd /> : <Table resign={doResign} changeAiLevel={changeAiLevel}/>}
             <Cemetery player={player.getOpponent()} position="bottom" />
           </>
           : 
