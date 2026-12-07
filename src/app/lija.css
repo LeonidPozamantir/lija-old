@@ -30,16 +30,16 @@ div.lija_board {
   position: relative;
 }
 
-div.lija_square {
+div.ljs {
   position: absolute;
   width: 64px;
   height: 64px;
 }
 
-div.lija_square.white {
+div.ljs.white {
   background: #FFFFFF;
 }
-div.lija_square.black {
+div.ljs.black {
   background: #CFCFCF;
 }
 
@@ -48,19 +48,19 @@ div.ljsi {
   width: 64px;
   height: 64px;
 }
-div.lija_square.moved div.ljsi {
+div.ljs.moved div.ljsi {
   background: url(/images/over5.png) top left no-repeat;
 }
-div.lija_square.check div.ljsi {
+div.ljs.check div.ljsi {
   background: url(/images/over6.png) top left no-repeat;
 }
-div.my_turn div.lija_square:hover div.ljsi {
+div.my_turn div.ljs:hover div.ljsi {
   background: url(/images/over.png) top left no-repeat;
 }
-div.lija_square.droppable-active div.ljsi {
+div.ljs.droppable-active div.ljsi {
   background: url(/images/over4.png) top left no-repeat;
 }
-div.lija_square.droppable-hover:hover div.ljsi {
+div.ljs.droppable-hover:hover div.ljsi {
   background: url(/images/over3.png) top left no-repeat;
 }
 

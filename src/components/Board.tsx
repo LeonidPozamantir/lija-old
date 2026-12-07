@@ -135,7 +135,7 @@ export default function Board({
     
     const el = (
       <div key={square.key}
-        className={`lija_square ${square.color} ${checkSquareKey === square.key ? ' check' : ''} 
+        className={`ljs ${square.color} ${checkSquareKey === square.key ? ' check' : ''}
           ${droppableActive.has(square.key) ? 'droppable-active' : ''} ${droppableHover.has(square.key) ? 'droppable-hover' : ''}`}
         id={square.key}
         style={{ top: 64 * (8 - x), left: 64 * (y - 1) }}
