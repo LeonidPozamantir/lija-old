@@ -146,7 +146,6 @@ export default function Board({
         <div className="ljsi"></div>
         {piece && <div
           className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()} ${pieceMoving === square.key ? 'moving' : ''}`}
-          id={piece.hash}
         >
         </div>}
       </div>

@@ -11,12 +11,10 @@ export default abstract class Piece {
     private _x: number;
     private _y: number;
     private _isDead: boolean = false;
-    private _hash: string;
 
     constructor(x: number, y: number) {
         this._x = x;
         this._y = y;
-        this._hash = Math.random().toString(16).slice(2, 8);
     }
 
     public clone(context: CloneContext): Piece {
@@ -28,10 +26,6 @@ export default abstract class Piece {
         clone._player = this._player.clone(context);
         clone._board = this._board.clone(context);
         return clone;
-    }
-
-    get hash(): string {
-        return this._hash;
     }
 
     abstract getClass(): string;
