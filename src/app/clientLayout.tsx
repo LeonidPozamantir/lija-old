@@ -21,8 +21,11 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
       </div>
       <footer className="footer_wrap">
         <div className="footer">
-          Open source software built with Next.js <br />
           <a href="https://github.com/LeonidPozamantir/lija-old">Lija source code on Github</a>
+          <br />
+          Open source software built with Next.js 
+          <br />
+          <span id="email">secret@gmail.com</span> 
         </div>
       </footer>
     </StompSessionProvider>
