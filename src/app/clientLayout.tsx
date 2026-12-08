@@ -13,7 +13,6 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
       <div className="content">
         <h1 className="site_title_wrap">
           <Link className="site_title" href="/" id="logo">Lija</Link>
-          <div className="lija_time">{elapsedMs} ms.</div>
         </h1>
         <div id="lija">
           {children}
