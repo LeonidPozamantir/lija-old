@@ -188,10 +188,54 @@ Remove useless javascript,nr,13/06/2010
 ,,
 Shorten css class,x,13/06/2010
 ,,
-Remove useless services,,13/06/2010
+Remove useless services,nr,13/06/2010
 ,,
-Simplify configuration loading,,13/06/2010
+Simplify configuration loading,nr,13/06/2010
 ,,
-Improve performance by preloading Symfony core classes,,13/06/2010
+Improve performance by preloading Symfony core classes,nr,13/06/2010
 ,,
-More performance optimizations,,13/06/2010
+More performance optimizations,nr,13/06/2010
+,,
+Reduce usage of class loader,nr,14/06/2010
+,,
+Remove useless class,nr,14/06/2010
+,,
+Optimize public resources,x,14/06/2010
+,,
+No more use assets helpers,,14/06/2010
+,,
+Make it ready for production,,14/06/2010
+,,
+Add 404 page,,14/06/2010
+,,
+Fix rsync exclude paths,,14/06/2010
+,,
+Decrease Ai power,,14/06/2010
+,,
+Notify already started games,,14/06/2010
+,,
+Add favicon,,14/06/2010
+,,
+Fix JS warning on non-playing pages,,14/06/2010
+,,
+Make ajax request use the correct HTTP verb,,14/06/2010
+,,
+Double refresh speed,,14/06/2010
+,,
+Improve SEO,,14/06/2010
+,,
+Fix webmaster tools meta tag,,14/06/2010
+,,
+Improve README and disable tracker on localhost,,14/06/2010
+,,
+Delay first ping requests,,14/06/2010
+,,
+Animate document title a bit when the player must play,,14/06/2010
+,,
+Tweak JS config,,14/06/2010
+,,
+Fix README,,14/06/2010
+,,
+Fix queen castling forbidden when the queen knight is still in place,,14/06/2010
+,,
+Improve browser compatibility,,14/06/2010
