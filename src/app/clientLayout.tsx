@@ -11,20 +11,28 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
   return (
     <StompSessionProvider url={process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8080/ws'}>
       <div className="content">
-        <h1 className="site_title_wrap">
-          <Link className="site_title" href="/">Lija</Link>
-        </h1>
+        <header className="header">
+          <h1>
+            <Link className="site_title" href="/">Lija</Link>
+          </h1>
+        </header>
         <div id="lija">
           {children}
         </div>
       </div>
       <footer className="footer_wrap">
         <div className="footer">
+          <div className="right">
+            Brought to you by <a title="Just a developer :)" href="https://leopoza.com">Leonid Pozamantir</a>
+            <br />
+            Contact: <span className="js_email"></span>
+            <br />
+            <Link href="/about">Learn more about Lija</Link>
+          </div>
           <a href="https://github.com/LeonidPozamantir/lija-old">Lija source code on Github</a>
           <br />
-          Open source software built with Next.js 
+          Open source software built with Next.js
           <br />
-          <span id="email">secret@gmail.com</span> 
         </div>
       </footer>
     </StompSessionProvider>
