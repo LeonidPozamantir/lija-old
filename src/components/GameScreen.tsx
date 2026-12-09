@@ -58,7 +58,7 @@ export default function GameScreen({
   };
 
   const changeAiLevel = (level: number) => {
-    api.post(`/api/ai_level/${player?.getFullHash()}`, {level});
+    api.post(`/api/ai_level/${player?.getFullHash()}`, { level });
   }
 
   const updateFromJson = (data: MoveReturnData) => {
@@ -111,14 +111,13 @@ export default function GameScreen({
   useEffect(() => {
     let interval: NodeJS.Timeout;
     if (!player?.getOpponent()?.isAi) {
-      interval = setInterval(function()
-        {
-            document.title = (isMyTurn && !lijaData.game.finished)
-            ? document.title = document.title.indexOf('/\\/') == 0
-            ? '\\/\\ '+document.title.replace(/\/\\\/ /, '')
-            : '/\\/ '+document.title.replace(/\\\/\\ /, '')
-            : document.title;
-        }, 500);
+      interval = setInterval(function () {
+        document.title = (isMyTurn && !lijaData.game.finished)
+          ? document.title = document.title.indexOf('/\\/') == 0
+            ? '\\/\\ ' + document.title.replace(/\/\\\/ /, '')
+            : '/\\/ ' + document.title.replace(/\\\/\\ /, '')
+          : document.title;
+      }, 500);
     }
     return () => clearInterval(interval);
   }, [player?.getOpponent()?.isAi])
@@ -162,14 +161,14 @@ export default function GameScreen({
         {!playerPageFlag && <Link href={`/${player.getOpponent()!.color}`} className="lija_exchange" title="Change position"></Link>}
       </div>
       <div className="lija_table_wrap">
-        {playerPageFlag 
+        {playerPageFlag
           ?
           <>
             <Cemetery player={player} position="top" />
-            {isFinished ? <TableEnd /> : <Table resign={doResign} changeAiLevel={changeAiLevel}/>}
+            {isFinished ? <TableEnd /> : <Table resign={doResign} changeAiLevel={changeAiLevel} />}
             <Cemetery player={player.getOpponent()} position="bottom" />
           </>
-          : 
+          :
           <div className="lija_table lija_table_not_started">
             <a onClick={toggleJoinUrl} className="lija_button lija_toggle_join_url">Play with a friend</a>
             {isJoinVisible &&
