@@ -228,9 +228,9 @@ Fix webmaster tools meta tag,nr,14/06/2010
 ,,
 Improve README and disable tracker on localhost,x,14/06/2010
 ,,
-Delay first ping requests,,14/06/2010
+Delay first ping requests,nr,14/06/2010
 ,,
-Animate document title a bit when the player must play,,14/06/2010
+Animate document title a bit when the player must play,x,14/06/2010
 ,,
 Tweak JS config,,14/06/2010
 ,,

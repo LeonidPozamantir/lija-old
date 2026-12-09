@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 import Board from "./Board";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { usePlayer } from "@/state/usePlayer";
 import { useSubscription } from "react-stomp-hooks";
@@ -107,6 +107,21 @@ export default function GameScreen({
     }
 
   };
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (!player?.getOpponent()?.isAi) {
+      interval = setInterval(function()
+        {
+            document.title = (isMyTurn && !lijaData.game.finished)
+            ? document.title = document.title.indexOf('/\\/') == 0
+            ? '\\/\\ '+document.title.replace(/\/\\\/ /, '')
+            : '/\\/ '+document.title.replace(/\\\/\\ /, '')
+            : document.title;
+        }, 500);
+    }
+    return () => clearInterval(interval);
+  }, [player?.getOpponent()?.isAi])
 
 
   const [lijaData, setLijaData] = useState({

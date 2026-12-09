@@ -6,7 +6,7 @@
     "white": {
       "hash": "ghij",
       "color": "white",
-      "isAi": true,
+      "isAi": false,
       "aiLevel": 3,
       "pieces": [
         { "x": 1, "y": 2, "code": "p" },
