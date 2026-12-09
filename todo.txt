@@ -13,3 +13,5 @@ main and game controller - saving game (new created and started) - later if need
 PlayerController -> inviteAiAction - later if needed
 
 game.js: add class "moved" to squares after move
+
+change title after resigning
