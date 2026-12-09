@@ -134,6 +134,7 @@ a.lija_exchange:hover {
 }
 
 div.lija_promotion_choice {
+  /* align the lines */
   position: absolute;
   top: 0;
   left: 0;
@@ -204,6 +205,7 @@ div.lija_player_black #a8 {
 }
 
 div.lija_join_url, div.lija_permalink {
+    /* align the lines */
     background: none;
     border: none;
     margin: 1em 0 0 0;
@@ -343,7 +345,28 @@ div.lija_cemetery > div {
   width: 64px;
   height: 64px;
 }
-
 div.lija_cemetery div.lija_piece {
   opacity: 0.5;
+}
+
+div.lija_box {
+  -moz-border-radius:4px 4px 4px 4px;
+  background:none repeat scroll 0 0 #F8F8F8;
+  border:1px solid #D4D4D4;
+  font:12px 'Lucida Grande','Lucida Sans Unicode',Geneva,Verdana,Sans-Serif;
+  width:472px;
+  padding:20px;
+  text-align: center;
+}
+
+div.lija_box .lija_title {
+    font-size: 1.4em;
+}
+
+div.lija_box p {
+  margin: 1em;
+}
+
+div.lija_box a {
+  font-size: 150%;
 }
