@@ -15,10 +15,16 @@ export default function TableEnd() {
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">
-        <div className={`lija_player ${winner?.color}`}>
-          <div className={`lija_piece king ${winner?.color}`} />
-          <p>{winner?.color} is victorious</p>
-        </div>
+        {winner ?
+          <div className={`lija_player ${winner?.color}`}>
+            <div className={`lija_piece king ${winner?.color}`} />
+            <p>{winner?.color} is victorious</p>
+          </div>
+          :
+          <div className="lija_player">
+            <p>Stalemate.</p>
+          </div>
+        }
       </div>
       <div className="lija_control clearfix">
         <a className="lija_new_game" href="/white">New game</a>
