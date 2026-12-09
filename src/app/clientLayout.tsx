@@ -23,16 +23,12 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
       <footer className="footer_wrap">
         <div className="footer">
           <div className="right">
-            Brought to you by <a title="Just a developer :)" href="https://leopoza.com">Leonid Pozamantir</a>
-            <br />
-            Contact: <span className="js_email"></span>
-            <br />
+            Brought to you by <a title="Just a developer :)" href="https://leopoza.com">Leonid Pozamantir</a><br />
+            Contact: <span className="js_email"></span><br />
             <Link href="/about">Learn more about Lija</Link>
           </div>
-          <a href="https://github.com/LeonidPozamantir/lija-old">Lija source code on Github</a>
-          <br />
+          <a href="https://github.com/LeonidPozamantir/lija-old">Lija source code on Github</a><br />
           Open source software built with Next.js
-          <br />
         </div>
       </footer>
     </StompSessionProvider>

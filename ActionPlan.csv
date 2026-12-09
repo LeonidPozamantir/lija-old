@@ -248,9 +248,9 @@ Cleanup stylesheets,x,15/06/2010
 ,,
 "Add ""About"" page",x,15/06/2010
 ,,
-Add credits to PHPUnit,,15/06/2010
+Add credits to PHPUnit,nr,15/06/2010
 ,,
-Fix HTML5 validity,,15/06/2010
+Fix HTML5 validity,x,15/06/2010
 ,,
 Make notFoundAction return a 404,,15/06/2010
 ,,
