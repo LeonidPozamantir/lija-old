@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+The goal is to create a Chess Game in Java, based on Lichess code.
+
 ## Getting Started
 
 First, run the development server:

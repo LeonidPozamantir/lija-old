@@ -12,7 +12,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
     <StompSessionProvider url={process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8080/ws'}>
       <div className="content">
         <h1 className="site_title_wrap">
-          <Link className="site_title" href="/" id="logo">Lija</Link>
+          <Link className="site_title" href="/">Lija</Link>
         </h1>
         <div id="lija">
           {children}
