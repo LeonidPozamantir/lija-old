@@ -1,19 +1,17 @@
 'use client';
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useStompClient } from "react-stomp-hooks";
 import Generator from "@/chess/generator";
 import Player from "@/entities/player";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
-import { WebSocketMessageStatus } from "@/lib/websocketMessages";
 
 export default function Home({
-  params
+  color
 }: {
-  params: Promise<{ color: string }>
+  color: string
 }) {
   
-  const { color } = use(params);
   const [player, setPlayer] = useState(undefined as Player | undefined);
   
   useEffect(() => {

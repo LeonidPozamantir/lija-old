@@ -252,6 +252,26 @@ Add credits to PHPUnit,nr,15/06/2010
 ,,
 Fix HTML5 validity,x,15/06/2010
 ,,
-Make notFoundAction return a 404,,15/06/2010
+Make notFoundAction return a 404,nr,15/06/2010
 ,,
-Add robots.txt,,15/06/2010
+Add robots.txt,nr,15/06/2010
+,,
+Log 404 uris in server php log,x,16/06/2010
+,,
+Add uservoice tab,,16/06/2010
+,,
+Introduce minimalist chat room,,16/06/2010
+,,
+Fix about page,,16/06/2010
+,,
+made AI configurable from the config.yml,,16/06/2010
+,,
+Adapt style to give more room to the chat,,16/06/2010
+,,
+More with the chat.,,16/06/2010
+,,
+Complete chat,,16/06/2010
+,,
+Use container parameter for default ai level,,16/06/2010
+,,
+Make Crafy the default Ai. Note: The LichessBundle shall move to a distinct Git repo in order to let each developer have its own settings.,,16/06/2010
