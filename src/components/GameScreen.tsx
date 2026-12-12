@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import Cemetery from "./Cemetery";
 import Table from "./Table";
 import TableEnd from "./TableEnd";
+import { useRoom } from "@/app/clientLayout";
 
 export default function GameScreen({
   playerPageFlag = false
@@ -27,6 +28,8 @@ export default function GameScreen({
   const [isJoinVisible, setJoinVisible] = useState(true);
   const [isMyTurn, setIsMyTurn] = useState<boolean>(true);
   const [checkSquareKey, setCheckSquareKey] = useState<string>('');
+
+  const { setRoom } = useRoom();
 
   const router = useRouter();
 
@@ -120,7 +123,13 @@ export default function GameScreen({
       }, 500);
     }
     return () => clearInterval(interval);
-  }, [player?.getOpponent()?.isAi])
+  }, [player?.getOpponent()?.isAi]);
+
+  useEffect(() => {
+    if (!player?.getOpponent()?.isAi) {
+      setRoom(player?.game.room)
+    }
+  }, [player]);
 
 
   const [lijaData, setLijaData] = useState({

@@ -1,7 +1,6 @@
 'use client'
 import GameScreen from "@/components/GameScreen";
 import { findPlayer } from "@/lib/api";
-import { WebSocketMessageStatus } from "@/lib/websocketMessages";
 import { PlayerProvider } from "@/state/PlayerProvider";
 import { usePlayerReducer } from "@/state/usePlayerReducer";
 import { use, useEffect } from "react"

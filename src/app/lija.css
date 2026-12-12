@@ -387,3 +387,11 @@ div.lija_box li {
 div.lija_box a.lija_new_game {
   font-size: 150%;
 }
+
+div.lija_chat ol.lija_messages li {
+    margin-top: 1em;
+}
+div.lija_chat ol.lija_messages em {
+    font-weight: bold;
+    margin-right: 0.5em;
+}

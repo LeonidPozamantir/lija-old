@@ -2,6 +2,7 @@ import Board from "./board";
 import Piece from "./piece";
 import Player from "./player";
 import CloneContext from "./cloneContext";
+import Room from "./room";
 
 export default class Game {
 
@@ -12,6 +13,7 @@ export default class Game {
     private _creator?: Player;
     private _turns: number = 0;
     private _board?: Board;
+    private _room?: Room;
 
     private _updatedAt: number;
 
@@ -72,6 +74,17 @@ export default class Game {
 
     set players(players: { [color: string]: Player }) {
         this._players = players;
+    }
+
+    get room(): Room {
+        if (!this._room) {
+            this._room = new Room();
+            this._room.addMessage('white', 'Ah blablabli, ah blablabla, etc que ce jeu est rigolo');
+            this._room.addMessage('black', 'Ca pour sur ma bonne dame, et le ventre des gros.');
+            this._room.addMessage('black', 'Ainsi le meuble fuit ?');
+            this._room.addMessage('white', 'C\'est ce que l\'on en dit.');
+        }
+        return this._room;
     }
 
     get updatedAt() {
