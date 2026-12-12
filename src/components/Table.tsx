@@ -43,11 +43,11 @@ export default function Table({
       <div className="lija_current_player">
         <div className="lija_player white">
           <div className={`lija_piece king white ${turnPlayer?.isBlack() ? 'none' : ''}`} />
-          <p>{player.isWhite() ? 'Your turn' : 'Waiting for opponent'}</p>
+          <p>{player.isWhite() ? 'Your turn' : 'Waiting'}</p>
         </div>
         <div className="lija_player black">
           <div className={`lija_piece king black ${turnPlayer?.isWhite() ? 'none' : ''}`} />
-          <p>{player.isBlack() ? 'Your turn' : 'Waiting for opponent'}</p>
+          <p>{player.isBlack() ? 'Your turn' : 'Waiting'}</p>
         </div>
       </div>
       <div className="lija_control clearfix">

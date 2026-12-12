@@ -105,7 +105,7 @@ export default function GameScreen({
       document.title = t('Your turn');
       setIsMyTurn(true);
     } else {
-      document.title = t('Waiting for opponent');
+      document.title = t('Waiting');
       setIsMyTurn(false);
     }
 
