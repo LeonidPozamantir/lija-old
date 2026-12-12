@@ -258,11 +258,11 @@ Add robots.txt,nr,15/06/2010
 ,,
 Log 404 uris in server php log,x,16/06/2010
 ,,
-Add uservoice tab,,16/06/2010
+Add uservoice tab,nr,16/06/2010
 ,,
-Introduce minimalist chat room,,16/06/2010
+Introduce minimalist chat room,x,16/06/2010
 ,,
-Fix about page,,16/06/2010
+Fix about page,x,16/06/2010
 ,,
 made AI configurable from the config.yml,,16/06/2010
 ,,

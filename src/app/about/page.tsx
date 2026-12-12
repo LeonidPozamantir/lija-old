@@ -1,10 +1,4 @@
 'use client'
-import AlreadyStarted from "@/components/AlreadyStarted";
-import Game from "@/entities/game";
-import { fetchGame } from "@/lib/api";
-import { usePlayerReducer } from "@/state/usePlayerReducer";
-import { useRouter } from "next/navigation";
-import { use, useEffect, useState } from "react";
 
 export default function AboutPage() {
 
@@ -17,12 +11,12 @@ export default function AboutPage() {
         <li>It will <em>always</em> be open-source</li>
       </ul>
       <p>
-        The purpose of Lija is to provide a minimalistic Chess game.<br />
+        The purpose of Lija is to provide a minimalist Chess game.<br />
         It requires no registration. You don't need to create an account.<br />
         It requires no Flash and can be run from any modern web browser.<br />
       </p>
       <p>
-        Althought it's minimalistic, Lija provides following features:
+        Lija provides following features:
       </p>
       <ul>
         <li>Multiplayer</li>
