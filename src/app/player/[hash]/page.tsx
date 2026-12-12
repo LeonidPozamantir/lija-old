@@ -1,8 +1,7 @@
 'use client'
 import GameScreen from "@/components/GameScreen";
 import { findPlayer } from "@/lib/api";
-import { PlayerProvider } from "@/state/PlayerProvider";
-import { usePlayerReducer } from "@/state/usePlayerReducer";
+import { usePlayer } from "@/state/usePlayer";
 import { use, useEffect } from "react"
 import { useStompClient } from "react-stomp-hooks";
 
@@ -14,8 +13,7 @@ export default function PlayerPage({
   const { hash } = use(params);
   if (!/^[\w]{10}$/.test(hash)) return null;
 
-  const playerReducer = usePlayerReducer();
-  const { player, actions: { setPlayer } } = playerReducer;
+  const { player, actions: { setPlayer } } = usePlayer();
   const stompClient = useStompClient();
 
   useEffect(() => {
@@ -33,10 +31,6 @@ export default function PlayerPage({
   }, [stompClient])
 
   if (!player) return;
-  return (
-      <PlayerProvider value={playerReducer}>
-        <GameScreen playerPageFlag={true} />
-      </PlayerProvider>
-  );
+  return <GameScreen playerPageFlag={true} />;
 
 }

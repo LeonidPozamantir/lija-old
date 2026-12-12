@@ -2,7 +2,6 @@
 import AlreadyStarted from "@/components/AlreadyStarted";
 import Game from "@/entities/game";
 import { fetchGame } from "@/lib/api";
-import { usePlayerReducer } from "@/state/usePlayerReducer";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 
@@ -15,7 +14,7 @@ export default function GamePage({
   const router = useRouter();
   const { hash } = use(params);
   const [game, setGame] = useState(undefined as Game | undefined);
-  const playerReducer = usePlayerReducer();
+
 
   useEffect(() => {
     fetchGame(hash).then(gameData => setGame(gameData));

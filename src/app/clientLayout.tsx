@@ -4,24 +4,18 @@ import "./lija.css"
 import "./layout.css";
 import Link from "next/link";
 import { StompSessionProvider } from "react-stomp-hooks";
-import { createContext, ReactNode, useContext, useState } from "react";
+import { ReactNode } from "react";
 import Chat from "@/components/Chat";
-import Room from "@/entities/room";
-
-export const RoomContext = createContext<{ room: Room | undefined, setRoom: React.Dispatch<React.SetStateAction<Room | undefined>> } | null>(null);
-
-export function useRoom() {
-  const context = useContext(RoomContext);
-  if (!context) throw new Error("useRoom must be used within a RoomProvider");
-  return context;
-}
+import { PlayerProvider } from "@/state/PlayerProvider";
+import { usePlayerReducer } from "@/state/usePlayerReducer";
 
 export default function ClientLayout({ elapsedMs, children }: { elapsedMs: number, children: ReactNode }) {
-
-  const [room, setRoom] = useState<Room>();
+  
+  const playerReducer = usePlayerReducer();
+  const { player, actions: { setMessages } } = playerReducer;
 
   return (
-    <RoomContext.Provider value={{ room, setRoom }}>
+    <PlayerProvider value={playerReducer}>
       <StompSessionProvider url={process.env.NEXT_PUBLIC_WS_URL ?? 'ws://localhost:8080/ws'}>
         <div className="content">
           <header className="header">
@@ -29,7 +23,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
               <Link className="site_title" href="/">Lija</Link>
             </h1>
             <div className="lija_chat_wrap">
-              <Chat room={room} />
+              <Chat game={player?.game} setMessages={setMessages} />
             </div>
           </header>
           <div id="lija">
@@ -48,6 +42,6 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
           </div>
         </footer>
       </StompSessionProvider>
-    </RoomContext.Provider>
+    </PlayerProvider>
   );
 }
