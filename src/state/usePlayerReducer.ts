@@ -114,6 +114,12 @@ function playerReducer(state: Player | undefined, action: { type: string; payloa
             nextState.game.room.messages = action.payload;
             return nextState;
         }
+        case 'ADD_MESSAGE': {
+            if (!state) return state;
+            const { player: nextState } = clonePlayer(state);
+            nextState.game.room.messages.push(action.payload);
+            return nextState;
+        }
         default:
             return state;
     }
@@ -146,6 +152,10 @@ export function usePlayerReducer(state?: Player | undefined) {
         dispatch({ type: 'SET_MESSAGES', payload: messages });
     }
 
+    const addMessage = (message: string[]) => {
+        dispatch({ type: 'ADD_MESSAGE', payload: message });
+    }
+
     return {
         player,
         actions: {
@@ -154,7 +164,8 @@ export function usePlayerReducer(state?: Player | undefined) {
             promotePawn,
             setPlayer,
             resign,
-            setMessages
+            setMessages,
+            addMessage
         }
     };
 }

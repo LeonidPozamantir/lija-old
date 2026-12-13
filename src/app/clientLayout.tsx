@@ -5,14 +5,14 @@ import "./layout.css";
 import Link from "next/link";
 import { StompSessionProvider } from "react-stomp-hooks";
 import { ReactNode } from "react";
-import Chat from "@/components/Chat";
+import Room from "@/components/Room";
 import { PlayerProvider } from "@/state/PlayerProvider";
 import { usePlayerReducer } from "@/state/usePlayerReducer";
 
 export default function ClientLayout({ elapsedMs, children }: { elapsedMs: number, children: ReactNode }) {
   
   const playerReducer = usePlayerReducer();
-  const { player, actions: { setMessages } } = playerReducer;
+  const { player, actions: { addMessage } } = playerReducer;
 
   return (
     <PlayerProvider value={playerReducer}>
@@ -23,7 +23,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
               <Link className="site_title" href="/">Lija</Link>
             </h1>
             <div className="lija_chat_wrap">
-              <Chat game={player?.game} setMessages={setMessages} />
+              <Room player={player} addMessage={addMessage} />
             </div>
           </header>
           <div id="lija">

@@ -38,6 +38,7 @@ export default class Game {
         );
         clone._creator = this._creator?.clone(context);
         clone._board = this._board?.clone(context);
+        clone._room = this._room?.clone(context);
         return clone;
     }
 
@@ -79,12 +80,6 @@ export default class Game {
     get room(): Room {
         if (!this._room) {
             this._room = new Room();
-            for (let i=0; i < 9; i++) {
-                this._room.addMessage('white', 'Ah blablabli, ah blablabla, etc que ce jeu est rigolo');
-                this._room.addMessage('black', 'Ca pour sur ma bonne dame, et le ventre des gros.');
-                this._room.addMessage('black', 'Ainsi le meuble fuit ?');
-                this._room.addMessage('white', 'C\'est ce que l\'on en dit.');
-            }
         }
         return this._room;
     }

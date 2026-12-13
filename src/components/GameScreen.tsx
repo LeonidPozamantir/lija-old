@@ -19,7 +19,7 @@ export default function GameScreen({
 
   const t = useTranslations();
 
-  const { player, actions: { movePiece, killPiece, promotePawn, resign } } = usePlayer();
+  const { player, actions: { movePiece, killPiece, promotePawn, resign, addMessage } } = usePlayer();
 
   const isStarted = player?.game.isStarted;
   const isFinished = player?.game.isFinished;
@@ -62,9 +62,11 @@ export default function GameScreen({
   }
 
   const updateFromJson = (data: MoveReturnData) => {
-    setLijaData({ ...lijaData, possibleMoves: new Map(data.possibleMoves) });
+    if (data.possibleMoves) {
+      setLijaData({ ...lijaData, possibleMoves: new Map(data.possibleMoves) });
+      indicateTurn();
+    }
     displayEvents(data.events);
-    indicateTurn();
   };
 
   const displayEvents = (events: EventData[]) => {
@@ -77,6 +79,9 @@ export default function GameScreen({
 
     for (const event of events) {
       switch (event.type) {
+        case 'message':
+          addMessage(event.message);
+          break;
         case 'promotion':
           promotePawn(event.key!, event.toPiece!);
           break;
@@ -149,12 +154,13 @@ export default function GameScreen({
     key?: string;
     toPiece?: string;
     killed?: string;
+    message: string[];
   };
 
 
   if (!player) return <></>;
   return (
-    <div className={`lija_game clearfix lija_player_${player.color} ${isMyTurn ? 'my_turn' : ''}`}>
+    <div className={`lija_game ${!playerPageFlag ? 'lija_game_not_started' : ''} clearfix lija_player_${player.color} ${isMyTurn ? 'my_turn' : ''}`}>
       <div className="lija_board_wrap">
         <Board player={player} checkSquareKey={checkSquareKey} onMove={sendMoveRequest} movePiece={movePiece} options={lijaData} />
         {!playerPageFlag && <Link href={`/${player.getOpponent()!.color}`} className="lija_exchange" title="Change position"></Link>}
