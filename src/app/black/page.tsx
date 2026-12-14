@@ -2,7 +2,7 @@
 import Home from "@/components/Home";
 
 export default function White() {
-  return <Home color="white" />
+  return <Home color="black" />
 }
 
 

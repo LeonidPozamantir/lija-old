@@ -5,6 +5,7 @@ import Generator from "@/chess/generator";
 import Player from "@/entities/player";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
+import { usePlayer } from "@/state/usePlayer";
 
 export default function Home({
   color
@@ -12,13 +13,12 @@ export default function Home({
   color: string
 }) {
   
-  const [player, setPlayer] = useState(undefined as Player | undefined);
+  const { player, actions: { setPlayer } } = usePlayer();
   
   useEffect(() => {
     const game = generator.createGame();
     setPlayer(game.getPlayer(color));
-    game.creator = player;
-    // TODO: $this->container->getLichessPersistenceService()->save($game);
+    game.creator = game.getPlayer(color);
   }, [color]);
 
   const stompClient = useStompClient();
@@ -40,7 +40,7 @@ export default function Home({
   const generator = new Generator();
   if (!player) return null;
 
-  return <GameScreen player={player} />;
+  return <GameScreen />;
 }
 
 

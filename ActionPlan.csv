@@ -264,7 +264,7 @@ Introduce minimalist chat room,x,16/06/2010
 ,,
 Fix about page,x,16/06/2010
 ,,
-made AI configurable from the config.yml,,16/06/2010
+made AI configurable from the config.yml,nr,16/06/2010
 ,,
 Adapt style to give more room to the chat,x,16/06/2010
 ,,
@@ -278,11 +278,11 @@ Make Crafy the default Ai. Note: The LichessBundle shall move to a distinct Git 
 ,,
 "Upgrade Symfony, add system logging",nr,17/06/2010
 ,,
-Increase ping rate,,17/06/2010
+Increase ping rate,nr,17/06/2010
 ,,
-Upgrade Symfony,,17/06/2010
+Upgrade Symfony,nr,17/06/2010
 ,,
-Fix game creation style,,17/06/2010
+Fix game creation style,x,17/06/2010
 ,,
 Finalize chat integration,,17/06/2010
 ,,
