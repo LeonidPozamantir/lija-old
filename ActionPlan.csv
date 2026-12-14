@@ -272,6 +272,30 @@ More with the chat.,,16/06/2010
 ,,
 Complete chat,,16/06/2010
 ,,
-Use container parameter for default ai level,,16/06/2010
+Use container parameter for default ai level,nr,16/06/2010
 ,,
-Make Crafy the default Ai. Note: The LichessBundle shall move to a distinct Git repo in order to let each developer have its own settings.,,16/06/2010
+Make Crafy the default Ai. Note: The LichessBundle shall move to a distinct Git repo in order to let each developer have its own settings.,nr,16/06/2010
+,,
+"Upgrade Symfony, add system logging",nr,17/06/2010
+,,
+Increase ping rate,,17/06/2010
+,,
+Upgrade Symfony,,17/06/2010
+,,
+Fix game creation style,,17/06/2010
+,,
+Finalize chat integration,,17/06/2010
+,,
+Add social links,,17/06/2010
+,,
+Fix social links style,,17/06/2010
+,,
+Fix browser compatibility,,17/06/2010
+,,
+Limit chat box width,,17/06/2010
+,,
+Remove unused image,,17/06/2010
+,,
+Use icon as player name in chat,,17/06/2010
+,,
+"When munin pings the website, don't create a new game",,17/06/2010
