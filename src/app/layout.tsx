@@ -8,7 +8,7 @@ import ClientLayout from "./clientLayout";
 
 
 export const metadata: Metadata = {
-  title: "Lija | Open source Java and Next.js free online chess game"
+  title: "Lija | Open Source Chess game"
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
