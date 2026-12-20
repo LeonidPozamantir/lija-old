@@ -1,7 +1,4 @@
 import { Metadata } from "next";
-import "./reset.css"
-import "./lija.css"
-import "./layout.css";
 import { headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import ClientLayout from "./clientLayout";

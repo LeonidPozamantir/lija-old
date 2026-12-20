@@ -1,7 +1,6 @@
 'use client'
 import "./reset.css"
 import "./lija.css"
-import "./layout.css";
 import Link from "next/link";
 import { StompSessionProvider } from "react-stomp-hooks";
 import { ReactNode } from "react";
