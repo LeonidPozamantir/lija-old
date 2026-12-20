@@ -1,5 +1,6 @@
 import Player from "@/entities/player";
 import api from "@/lib/api";
+import { useOptions } from "@/state/options/useOptions";
 import { SubmitEvent, useState } from "react";
 
 export default function Room({
@@ -11,8 +12,7 @@ export default function Room({
 }>) {
 
   const [newMessage, setNewMessage] = useState('Talk in chat');
-  const [isChatDisplayed, setIsChatDisplayed] = useState(true);
-  const [hideChatLabel, setHideChatLabel] = useState('Hide chat');
+  const { showChat } = useOptions();
   const [hasHint, setHasHint] = useState(true);
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -26,18 +26,13 @@ export default function Room({
     setNewMessage('');
   };
 
-  const handleHideChat = () => {
-    setHideChatLabel(isChatDisplayed ? 'Show chat' : 'Hide chat');
-    setIsChatDisplayed(isDisplayed => !isDisplayed);
-  };
-
   const handleInputFocus = () => {
     setNewMessage('');
     setHasHint(false);
   };
 
   return <div className="lija_chat">
-    {isChatDisplayed &&
+    {showChat &&
       <>
         <ol className="lija_messages">
           {player?.game.room?.messages.map((m, i) => <li key={i}><em className={m[0]}></em><span>{m[1]}</span></li>)}
@@ -48,6 +43,5 @@ export default function Room({
         </form>
       </>
     }
-    <a className="lija_chat_hide" onClick={handleHideChat}>{hideChatLabel}</a>
   </div>
 }

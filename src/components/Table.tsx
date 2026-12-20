@@ -1,4 +1,5 @@
 
+import { useOptions } from "@/state/options/useOptions";
 import { usePlayer } from "@/state/usePlayer";
 import { ChangeEvent, useEffect, useState } from "react";
 
@@ -16,6 +17,7 @@ export default function Table({
   const opponent = player?.getOpponent();
 
   const [selectedLevel, setSelectedLevel] = useState(opponent?.aiLevel);
+  const { showChat, setShowChat, showAnimation, setShowAnimation } = useOptions();
 
   useEffect(() => setSelectedLevel(opponent?.aiLevel),
     [opponent?.aiLevel]
@@ -25,6 +27,16 @@ export default function Table({
     setSelectedLevel(Number(event.target.value));
     changeAiLevel(Number(event.target.value));
   };
+
+  const handleShowChat = (event: ChangeEvent<HTMLInputElement>) => {
+    setShowChat(event.target.checked);
+  };
+
+  const handleShowAnimation = (event: ChangeEvent<HTMLInputElement>) => {
+    setShowAnimation(event.target.checked);
+  };
+
+  const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;
 
   if (!player) return <></>;
 
@@ -51,12 +63,9 @@ export default function Table({
         </div>
       </div>
       <div className="lija_control clearfix">
-        <a className="lija_permalink_toggle">Save</a>
+        {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} value={showChat ? 'Hide chat' : 'Show chat'} onChange={handleShowChat} />Chat</label>}
+        <label className="lija_enable_animation"><input type="checkbox" checked={showAnimation} value={showAnimation ? 'Hide animation' : 'Show animation'} onChange={handleShowAnimation}/>Animation</label>
         <a className="lija_resign" title="Give up" onClick={resign}>Resign</a>
-      </div>
-      <div className="lija_permalink">
-        To continue later, keep this url:
-        <span>{`/player/${player.getFullHash()}`}</span>
       </div>
     </div>
   );

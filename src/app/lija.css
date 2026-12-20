@@ -270,14 +270,14 @@ div.lija_player_black #a8 {
   -webkit-border-radius: 0 0 4px 0;
 }
 
-div.lija_join_url, div.lija_permalink {
+div.lija_join_url {
     /* align the lines */
     background: none;
     border: none;
     margin: 1em 0 0 0;
 }
 
-div.lija_join_url span, div.lija_permalink span {
+div.lija_join_url span {
     display: block;
     padding: 0.5em;
     background: #fff;
@@ -339,14 +339,12 @@ div.lija_control {
   color: #888;
   font-size: 90%;
 }
-div.lija_control a.lija_permalink_toggle {
-  float: left;
+div.lija_control label {
+    margin-right: 1em;
+    cursor: pointer;
 }
 div.lija_control a.lija_resign {
   float: right;
-}
-div.lija_control div.lija_permalink {
-  margin-top: 1em;
 }
 
 div.lija_table a.lija_button {
@@ -504,10 +502,6 @@ div.lija_chat input {
 }
 div.lija_chat input.lija_hint {
     color: #888;
-}
-
-a.lija_chat_hide {
-    line-height: 20px;
 }
 
 div.lija_chat ol.lija_messages li {

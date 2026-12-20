@@ -11,7 +11,7 @@ export default function TableEnd() {
   return (
     <div className="lija_table finished">
       <div className="lija_opponent">
-        {player.getOpponent()?.isAi ? 'Opponent is Crafty A.I.' : 'Human opponent'}
+        {player.getOpponent()?.isAi ? `Opponent is Crafty A.I. level ${player.getOpponent()?.aiLevel}` : 'Human opponent'}
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">
