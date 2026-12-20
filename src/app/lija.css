@@ -467,6 +467,7 @@ div.lija_chat {
 
 div.lija_chat ol {
     height: 310px;
+    width: 173px;
     overflow-y: auto;
     overflow-x: hidden;
     border: 1px solid #ccc;
