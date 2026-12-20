@@ -143,8 +143,9 @@ export default function GameScreen({
   });
 
   const handlePlayWithAnybody = async (e) => {
-    const data = (await api.post<MoveReturnData>(`/api/anybody/${player?.getFullHash()}`)).data;
-    router.replace('/waitAnybody/');
+    const data = (await api.post<{hash?: string}>(`/api/anybody/${player?.getFullHash()}`)).data;
+    if (data.hash) router.replace(`/game/${data.hash}`);
+    else router.replace('/waitAnybody/');
   };
 
   type MoveReturnData = {
