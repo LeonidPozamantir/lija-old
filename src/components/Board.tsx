@@ -13,9 +13,9 @@ export default function Board({
   options
 }: Readonly<{
   player: Player,
-  checkSquareKey: string,
-  onMove: (moveData: MoveData) => void,
-  movePiece: (from: string, to: string) => void,
+  checkSquareKey: string | undefined,
+  onMove: (moveData: MoveData) => void | undefined,
+  movePiece: (from: string, to: string) => void | undefined,
   options: {
     game: {
       started: boolean

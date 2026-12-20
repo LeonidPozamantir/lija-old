@@ -298,4 +298,26 @@ Remove unused image,x,17/06/2010
 ,,
 Use icon as player name in chat,x,17/06/2010
 ,,
-"When munin pings the website, don't create a new game",,17/06/2010
+"When munin pings the website, don't create a new game",nr,17/06/2010
+,,
+Add unit tests for castling issue,nr,18/06/2010
+,,
+Prevent munin from creating new games,nr,19/06/2010
+,,
+Fix castling unit tests,nr,19/06/2010
+,,
+Fix castling,nr,19/06/2010
+,,
+Fix game creation on localhost,nr,19/06/2010
+,,
+Add unit test for en passant,nr,19/06/2010
+,,
+Fix stack test,nr,19/06/2010
+,,
+Fix en passant,nr,19/06/2010
+,,
+Start implementing chess roulette,x,19/06/2010
+,,
+Complete chess roulette implementation,,19/06/2010
+,,
+Add options to control panel,,19/06/2010

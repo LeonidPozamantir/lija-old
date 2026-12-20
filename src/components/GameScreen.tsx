@@ -142,6 +142,11 @@ export default function GameScreen({
     ])
   });
 
+  const handlePlayWithAnybody = async (e) => {
+    const data = (await api.post<MoveReturnData>(`/api/anybody/${player?.getFullHash()}`)).data;
+    router.replace('/waitAnybody/');
+  };
+
   type MoveReturnData = {
     possibleMoves: [[string, string[]]];
     events: EventData[];
@@ -175,14 +180,13 @@ export default function GameScreen({
           </>
           :
           <div className="lija_table lija_table_not_started">
-            <a onClick={toggleJoinUrl} className="lija_button lija_toggle_join_url">Play with a friend</a>
+            <a onClick={toggleJoinUrl} className="lija_button lija_toggle_join_url" title="Invite a friend to play with you">Play with a friend</a>
             {isJoinVisible &&
               <div className="lija_join_url">
                 <p>To invite someone to play, give this url:</p>
                 <span><a href={`/game/${player.game.hash}`}></a></span>
-                <div className="lija_join_ai">
-                  <a href={`/ai/${player.getFullHash()}`} className="lija_button">Play with the machine</a>
-                </div>
+                <a href={`/ai/${player.getFullHash()}`} className="lija_button" title="Challenge the artificial intelligence">Play with the machine</a>
+                <a onClick={handlePlayWithAnybody} className="lija_button" title="Pick a random human opponent">Play with anybody<span className="lija_new">new</span></a>
               </div>
             }
           </div>

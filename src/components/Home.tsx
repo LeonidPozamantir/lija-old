@@ -1,8 +1,7 @@
 'use client';
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useStompClient } from "react-stomp-hooks";
 import Generator from "@/chess/generator";
-import Player from "@/entities/player";
 import { notFound } from "next/navigation";
 import GameScreen from "@/components/GameScreen";
 import { usePlayer } from "@/state/usePlayer";
