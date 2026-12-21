@@ -326,9 +326,9 @@ Only use 404 page on prod env,nr,20/06/2010
 ,,
 Add animation option,x,20/06/2010
 ,,
-Fix end game issue,,20/06/2010
+Fix end game issue,nn,20/06/2010
 ,,
-Allow to disable move hints,,20/06/2010
+Allow to disable move hints,x,20/06/2010
 ,,
 Remove deprecated profiler,,20/06/2010
 ,,

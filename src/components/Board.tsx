@@ -4,6 +4,7 @@ import Square from "@/entities/square";
 import { useState } from "react";
 import Promotion from "./Promotion";
 import { MoveData } from "./GameScreen";
+import { useOptions } from "@/state/options/useOptions";
 
 export default function Board({
   player,
@@ -34,6 +35,8 @@ export default function Board({
   const [droppableHover, setDroppableHover] = useState(new Set<string>());
   const [pendingMoveData, setPendingMoveData] = useState<MoveData | undefined>();
   const [showPromotion, setShowPromotion] = useState(false);
+
+  const { showAnimation } = useOptions();
   
   const board = player.game.board;
   let squares = board?.squares;
@@ -136,7 +139,7 @@ export default function Board({
     const el = (
       <div key={square.key}
         className={`ljs ${square.color} ${checkSquareKey === square.key ? ' check' : ''}
-          ${droppableActive.has(square.key) ? 'droppable-active' : ''} ${droppableHover.has(square.key) ? 'droppable-hover' : ''}`}
+          ${droppableActive.has(square.key) && showAnimation ? 'droppable-active' : ''} ${droppableHover.has(square.key) ? 'droppable-hover' : ''}`}
         id={square.key}
         style={{ top: 64 * (8 - x), left: 64 * (y - 1) }}
         onClick={() => onSquareClick(square)}
