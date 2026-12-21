@@ -400,12 +400,9 @@ div.lija_current_player div.lija_player p {
     margin: 0 0 0 64px;
 }
 
-div.lija_table.finished .game_over {
-    font-size: 150%;
-}
-
-div.lija_table.finished div.player {
-    display: block;
+div.lija_table.finished div.lija_player p {
+  line-height: 2em;
+  margin-top: 3px;
 }
 
 div.lija_cemetery {

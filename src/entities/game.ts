@@ -6,6 +6,7 @@ import Room from "./room";
 
 export default class Game {
 
+    private _status: number = Game.CREATED;
     private _hash: string;
     private _isStarted: boolean = false;
     private _isFinished: boolean = false;
@@ -16,6 +17,13 @@ export default class Game {
     private _room?: Room;
 
     private _updatedAt: number;
+    
+    static CREATED = 10;
+    static STARTED = 20;
+    static MATE = 30;
+    static RESIGN = 31;
+    static STALEMATE = 32;
+    static TIMEOUT = 33;
 
     constructor() {
         const chars = 'abcdefghijklmnopqrstuvwxyz0123456789_';
@@ -40,6 +48,24 @@ export default class Game {
         clone._board = this._board?.clone(context);
         clone._room = this._room?.clone(context);
         return clone;
+    }
+
+    get status(): number {
+        return this._status;
+    }
+
+    public getStatusMessage(): string {
+        switch (this._status) {
+            case Game.MATE: return 'Checkmate';
+            case Game.RESIGN: return this.getWinner()?.getOpponent()?.color + ' resigned';
+            case Game.STALEMATE: return '';
+            case Game.TIMEOUT: return this.getWinner()?.getOpponent()?.color + ' left the game';
+            default: return '';
+        }
+    }
+
+    set status(status: number) {
+        this._status = status;
     }
 
     get board(): Board {

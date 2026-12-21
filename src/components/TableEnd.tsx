@@ -18,7 +18,7 @@ export default function TableEnd() {
         {winner ?
           <div className={`lija_player ${winner?.color}`}>
             <div className={`lija_piece king ${winner?.color}`} />
-            <p>{winner?.color} is victorious</p>
+            <p>{player.game.getStatusMessage()}<br />{winner?.color} is victorious</p>
           </div>
           :
           <div className="lija_player">

@@ -6,7 +6,7 @@ export async function POST(request: Request) {
         time: new Date().valueOf(),
         events: [
             {
-                type: 'resign'
+                type: 'end'
             }
         ]
     });

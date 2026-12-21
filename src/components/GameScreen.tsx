@@ -19,7 +19,7 @@ export default function GameScreen({
 
   const t = useTranslations();
 
-  const { player, actions: { movePiece, killPiece, promotePawn, resign, addMessage } } = usePlayer();
+  const { player, actions: { movePiece, killPiece, promotePawn, end, addMessage } } = usePlayer();
 
   const isStarted = player?.game.isStarted;
   const isFinished = player?.game.isFinished;
@@ -95,8 +95,8 @@ export default function GameScreen({
         case 'check':
           setCheckSquareKey(event.key!);
           break;
-        case 'resign':
-          resign();
+        case 'end':
+          end();
           break;
       }
     }
