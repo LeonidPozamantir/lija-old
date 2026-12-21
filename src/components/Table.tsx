@@ -63,8 +63,8 @@ export default function Table({
         </div>
       </div>
       <div className="lija_control clearfix">
-        {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} value={showChat ? 'Hide chat' : 'Show chat'} onChange={handleShowChat} />Chat</label>}
-        <label className="lija_enable_animation"><input type="checkbox" checked={showAnimation} value={showAnimation ? 'Hide animation' : 'Show animation'} onChange={handleShowAnimation}/>Animation</label>
+        {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} onChange={handleShowChat} />Chat</label>}
+        <label className="lija_enable_animation"><input type="checkbox" checked={showAnimation} onChange={handleShowAnimation}/>Animation</label>
         <a className="lija_resign" title="Give up" onClick={resign}>Resign</a>
       </div>
     </div>

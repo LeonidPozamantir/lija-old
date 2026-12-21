@@ -27,6 +27,7 @@ export default function GameScreen({
   const [isJoinVisible, setJoinVisible] = useState(true);
   const [isMyTurn, setIsMyTurn] = useState<boolean>(true);
   const [checkSquareKey, setCheckSquareKey] = useState<string>('');
+  const [initialTitle, setInitialTitle] = useState(document.title);
 
   const router = useRouter();
 
@@ -101,13 +102,17 @@ export default function GameScreen({
     }
   };
 
+  const changeTitle = (text: string) => {
+    document.title = `${text} - ${initialTitle}`;
+  }
+
   const indicateTurn = () => {
-    if (lijaData.game.finished) document.title = t('Game over');
+    if (lijaData.game.finished) changeTitle(t('Game over'));
     else if (!!lijaData.possibleMoves) {
-      document.title = t('Your turn');
+      changeTitle(t('Your turn'));
       setIsMyTurn(true);
     } else {
-      document.title = t('Waiting');
+      changeTitle(t('Waiting'));
       setIsMyTurn(false);
     }
 

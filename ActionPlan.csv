@@ -321,3 +321,29 @@ Start implementing chess roulette,x,19/06/2010
 Complete chess roulette implementation,x,19/06/2010
 ,,
 Add options to control panel,x,19/06/2010
+,,
+Only use 404 page on prod env,nr,20/06/2010
+,,
+Add animation option,x,20/06/2010
+,,
+Fix end game issue,,20/06/2010
+,,
+Allow to disable move hints,,20/06/2010
+,,
+Remove deprecated profiler,,20/06/2010
+,,
+Start implementing synchronization and automatic resign on timeout (http://lichess.uservoice.com/forums/62479-general/suggestions/836797-detect-if-an-opponent-leaves-and-make-it-so-that-?ref=title),,20/06/2010
+,,
+Make all delays configurable,,20/06/2010
+,,
+Refactor Synchronizer,,20/06/2010
+,,
+Start refactoring Game,,20/06/2010
+,,
+Fix fbshare css,,20/06/2010
+,,
+"Complete feature ""You leave, you lose""",,20/06/2010
+,,
+Remove useless code,,20/06/2010
+,,
+Minor delay change,,20/06/2010

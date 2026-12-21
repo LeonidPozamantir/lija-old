@@ -343,6 +343,11 @@ div.lija_control label {
     margin-right: 1em;
     cursor: pointer;
 }
+div.lija_control input {
+    vertical-align: middle;
+    margin-right: 0.3em;
+}
+
 div.lija_control a.lija_resign {
   float: right;
 }
