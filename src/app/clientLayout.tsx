@@ -28,7 +28,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
               </h1>
               <div className="lija_social">
                 <a href="http://twitter.com/" className="lija_tweet" target="blank">Tweet</a>
-                <iframe className="lija_facebook" src="http://www.facebook.com" scrolling="no" frameBorder="0" allowTransparency={true}></iframe>
+                <iframe className="lija_facebook" src="http://www.facebook.com"></iframe>
               </div>
               <div className="lija_chat_wrap">
                 <Room player={player} addMessage={addMessage} />
