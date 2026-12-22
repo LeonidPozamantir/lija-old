@@ -192,7 +192,7 @@ export default function GameScreen({
                 <p>To invite someone to play, give this url:</p>
                 <span><a href={`/game/${player.game.hash}`}></a></span>
                 <a href={`/ai/${player.getFullHash()}`} className="lija_button" title="Challenge the artificial intelligence">Play with the machine</a>
-                <a onClick={handlePlayWithAnybody} className="lija_button" title="Pick a random human opponent">Play with anybody<span className="lija_new">new</span></a>
+                <a onClick={handlePlayWithAnybody} className="lija_button" title="Pick a random human opponent">Play with anybody</a>
               </div>
             }
           </div>

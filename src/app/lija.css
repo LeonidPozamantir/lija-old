@@ -373,14 +373,6 @@ div.lija_table a.lija_button:hover {
   background: #fff;
 }
 
-a.lija_button span.lija_new {
-    font-size: 9px;
-    color: #FF4444;
-    text-transform: uppercase;
-    margin-left: 1em;
-    vertical-align: middle;
-}
-
 div.lija_current_player {
     height: 64px;
 }
