@@ -56,11 +56,11 @@ export default function TableEnd() {
             <div className="lija_separator"></div>
             <div className="lija_play_again_join">
               Your opponent wants to play a new game with you.{' '}
-              <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>{'>> '} Join new game</a>
+              <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Join new game</a>
             </div>
           </>
           :
-          !game.getIsTimeOut() && <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Play again</a>
+          !game.getIsTimeOut() && <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Rematch</a>
         }
       </div>
     </div>

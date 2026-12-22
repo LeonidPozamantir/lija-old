@@ -464,15 +464,15 @@ Fix typo,nr,23/06/2010
 ,,
 Move game creation logic to the Generator service,x,23/06/2010
 ,,
-Use Synchronizer at the begining of a game,,23/06/2010
+Use Synchronizer at the begining of a game,nr,23/06/2010
 ,,
-Change status code to 410 - Gone,,23/06/2010
+Change status code to 410 - Gone,nr,23/06/2010
 ,,
-Manipulator now receives a Game instead of a Board,,23/06/2010
+Manipulator now receives a Game instead of a Board,nr,23/06/2010
 ,,
-Refactor PlayerController::moveAction,,23/06/2010
+Refactor PlayerController::moveAction,nr,23/06/2010
 ,,
-Add functional tests for rematch,,23/06/2010
+Add functional tests for rematch,x,23/06/2010
 ,,
 Refactor PlayerController::resignAction,,23/06/2010
 ,,
