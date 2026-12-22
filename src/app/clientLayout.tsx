@@ -45,7 +45,9 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
                 Contact: <span className="js_email"></span><br />
                 <Link href="/about" target="_blank">Learn more about Lija</Link>
               </div>
-              <a className="lija_uservoice">Feedback</a> / <a href="https://github.com/LeonidPozamantir/lija-old" target="_blank">Source code</a><br />
+              <a className="lija_uservoice" title="Having a suggestion, feature request or bug report? Let me know">Feedback</a> / 
+              <a target="_blank" title="Lija is free, support it!">Donate</a> /
+              <a href="https://github.com/LeonidPozamantir/lija-old" target="_blank" title="See what's inside, fork and contribute">Source code</a><br />
               Open source software built with Next.js
             </div>
           </div>
