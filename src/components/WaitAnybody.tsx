@@ -18,7 +18,7 @@ export default function WaitAnybody() {
       </div>
       <div className="lija_table_wrap">
         <div className="lija_table_wait_anybody">
-          Waiting for a random opponent...
+          Waiting for a random opponent
         </div>
       </div>
     </div>

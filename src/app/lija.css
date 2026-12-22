@@ -296,7 +296,7 @@ div.lija_table_wrap {
 
 div.lija_table {
   position: absolute;
-  top: 178px;
+  top: 176px;
   left: 0px;
   width: 252px;
   background: #F7F7F7;
@@ -317,13 +317,17 @@ div.lija_table_not_started {
   top: 100px;
 }
 
-div.lija_table_wait_anybody {
+div.lija_table_wait_anybody,
+div.lija_table_wait_next {
     position: absolute;
     background: url(/images/loader.gif) center left no-repeat;
-    padding-left: 50px;
+    padding-left: 45px;
     top: 239px;
     height: 32px;
     line-height: 32px;
+}
+div.lija_table_wait_next {
+    background-image: url(/images/loader2.gif);
 }
 
 div.lija_separator {
@@ -343,6 +347,17 @@ div.lija_control label {
 div.lija_control input {
     vertical-align: middle;
     margin-right: 0.3em;
+}
+div.lija_control a.lija_play_again {
+    margin-left: 1em;
+}
+
+div.lija_control div.lija_play_again_join {
+    background: url(/images/loader2.gif) center left no-repeat;
+    padding-left: 45px;
+}
+div.lija_control div.lija_play_again_join a {
+    margin-left: 0;
 }
 
 div.lija_control a.lija_resign {

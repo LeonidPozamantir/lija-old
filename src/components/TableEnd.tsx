@@ -1,9 +1,28 @@
 
+import api from "@/lib/api";
+import { useOptions } from "@/state/options/useOptions";
 import { usePlayer } from "@/state/usePlayer";
+import { useRouter } from "next/navigation";
+import { ChangeEvent } from "react";
 
 export default function TableEnd() {
 
+  const router = useRouter();
+
   const { player } = usePlayer();
+  const { showChat, setShowChat } = useOptions();
+
+  const handleShowChat = (event: ChangeEvent<HTMLInputElement>) => {
+    setShowChat(event.target.checked);
+  };
+
+  const handlePlayAgain = async () => {
+    const data = (await api.post<{hash?: string}>(`/api/next/${player?.getFullHash()}`)).data;
+    if (data.hash) router.replace(`/game/${data.hash}`);
+  };
+
+  const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;
+  const hasNextGame = true; // TODO - temporary
 
   if (!player) return <></>;
 
@@ -27,7 +46,20 @@ export default function TableEnd() {
         }
       </div>
       <div className="lija_control clearfix">
-        <a className="lija_new_game" href="/white">New game</a>
+        {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} onChange={handleShowChat} />Chat</label>}
+        <a className="lija_new_game" title="Back to homepage" href="/white">New game</a>
+        {!player.getOpponent()?.isAi &&
+          hasNextGame ?
+          <>
+            <div className="lija_separator"></div>
+            <div className="lija_play_again_join">
+              Your opponent wants to play a new game with you.{' '}
+              <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Accept</a>
+            </div>
+          </>
+          :
+          <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Play again</a>
+        }
       </div>
     </div>
   );

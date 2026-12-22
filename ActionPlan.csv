@@ -386,23 +386,23 @@ Cleanup index,x,21/06/2010
 ,,
 Css tweaks,x,22/06/2010
 ,,
-Fix ga,,22/06/2010
+Fix ga,nr,22/06/2010
 ,,
-Fix synchronization issue on MSIE 8.0,,22/06/2010
+Fix synchronization issue on MSIE 8.0,nr,22/06/2010
 ,,
-Refactor AI and make it a Symfony service,,22/06/2010
+Refactor AI and make it a Symfony service,nr,22/06/2010
 ,,
-Disable profiler storage on dev env,,22/06/2010
+Disable profiler storage on dev env,nr,22/06/2010
 ,,
-Upgrade Symfony,,22/06/2010
+Upgrade Symfony,nr,22/06/2010
 ,,
-Refactor AI service,,22/06/2010
+Refactor AI service,nr,22/06/2010
 ,,
-Fix castling issue,,22/06/2010
+Fix castling issue,nr,22/06/2010
 ,,
-Reorder routes,,22/06/2010
+Reorder routes,nr,22/06/2010
 ,,
-Allow to propose a revenge to the opponent,,22/06/2010
+Allow to propose a revenge to the opponent,x,22/06/2010
 ,,
 "Make the new game approval button more visible, and disable this feature in case of timeout",,22/06/2010
 ,,
