@@ -7,6 +7,5 @@ export default async function NotFoundPage({
 }) {
     const { notFound: segments } = await params;
     const url = '/' + segments.join('/');
-    console.error(`404 ${url}`);
     notFound();
 }

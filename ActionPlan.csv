@@ -446,23 +446,23 @@ Complete GameControllerTest,nr,23/06/2010
 ,,
 More functional tests,x,23/06/2010
 ,,
-Add multiplayer functional test,,23/06/2010
+Add multiplayer functional test,nr,23/06/2010
 ,,
-Remove deprecated tests,,23/06/2010
+Remove deprecated tests,nr,23/06/2010
 ,,
-Add functional test for player synchronization,,23/06/2010
+Add functional test for player synchronization,nr,23/06/2010
 ,,
-Make synchronizer a DIC service,,23/06/2010
+Make synchronizer a DIC service,nr,23/06/2010
 ,,
-Use Request instead of superglobal,,23/06/2010
+Use Request instead of superglobal,nr,23/06/2010
 ,,
-Add lichess config file,,23/06/2010
+Add lichess config file,nr,23/06/2010
 ,,
-Improve README,,23/06/2010
+Improve README,nr,23/06/2010
 ,,
-Fix typo,,23/06/2010
+Fix typo,nr,23/06/2010
 ,,
-Move game creation logic to the Generator service,,23/06/2010
+Move game creation logic to the Generator service,x,23/06/2010
 ,,
 Use Synchronizer at the begining of a game,,23/06/2010
 ,,
