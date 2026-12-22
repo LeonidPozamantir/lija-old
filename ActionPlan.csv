@@ -344,6 +344,42 @@ Fix fbshare css,x,20/06/2010
 ,,
 "Complete feature ""You leave, you lose""",x,20/06/2010
 ,,
-Remove useless code,,20/06/2010
+Remove useless code,nr,20/06/2010
 ,,
-Minor delay change,,20/06/2010
+Minor delay change,nr,20/06/2010
+,,
+Fix exception namespace,nr,21/06/2010
+,,
+Upgrade Symfony,nr,21/06/2010
+,,
+Randomize sync delay,nr,21/06/2010
+,,
+Increase sync delay,nr,21/06/2010
+,,
+Restrict move anticipation,nr,21/06/2010
+,,
+Minor CSS tweak,x,21/06/2010
+,,
+Fix sync HTTP method,,21/06/2010
+,,
+Sync player when refreshing the page,,21/06/2010
+,,
+Only update the player time on show action instead of synchronizing the game,,21/06/2010
+,,
+Upgrade Symfony,,21/06/2010
+,,
+Fix for low resolution,,21/06/2010
+,,
+Fix HTML5 compliance,,21/06/2010
+,,
+Show load average,,21/06/2010
+,,
+Fix exception,,21/06/2010
+,,
+Add GameRotateCommand to preserve the server inode table,,21/06/2010
+,,
+Minor css tweak,,21/06/2010
+,,
+Minor css tweak,,21/06/2010
+,,
+Cleanup index,,21/06/2010
