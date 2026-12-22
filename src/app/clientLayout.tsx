@@ -49,6 +49,9 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
               Open source software built with Next.js
             </div>
           </div>
+          <div className="lija_server">
+            Server load: <span className="value">146</span>%
+        </div>
         </OptionsProvider>
       </StompSessionProvider>
     </PlayerProvider>

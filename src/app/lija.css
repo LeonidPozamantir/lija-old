@@ -551,3 +551,8 @@ iframe.lija_facebook {
     overflow: hidden;
     background: transparent;
 }
+
+div.lija_server {
+    margin: 20px 0;
+    text-align: center;
+}
