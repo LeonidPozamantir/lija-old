@@ -95,14 +95,18 @@ export default class Game {
         this._isFinished = isFinished;
     }
 
-    get players(): { [color: string]: Player } {
-        return this._players;
+    public getIsTimeOut() {
+        return this._status === Game.TIMEOUT;
     }
-
+    
     set players(players: { [color: string]: Player }) {
         this._players = players;
     }
 
+    get players(): { [color: string]: Player } {
+        return this._players;
+    }
+    
     get room(): Room {
         if (!this._room) {
             this._room = new Room();

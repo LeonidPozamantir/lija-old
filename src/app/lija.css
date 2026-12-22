@@ -317,6 +317,10 @@ div.lija_table_not_started {
   top: 100px;
 }
 
+div.lija_table_next {
+    top: 145px;
+}
+
 div.lija_table_wait_anybody,
 div.lija_table_wait_next {
     position: absolute;
@@ -355,9 +359,12 @@ div.lija_control a.lija_play_again {
 div.lija_control div.lija_play_again_join {
     background: url(/images/loader2.gif) center left no-repeat;
     padding-left: 45px;
+    color: #444;
 }
 div.lija_control div.lija_play_again_join a {
     margin-left: 0;
+    font-size: 150%;
+    display: block;
 }
 
 div.lija_control a.lija_resign {

@@ -26,9 +26,11 @@ export default function TableEnd() {
 
   if (!player) return <></>;
 
-  const winner = player.game.getWinner();
+  const game = player.game;
+  const winner = game.getWinner();
+
   return (
-    <div className="lija_table finished">
+    <div className={`lija_table finished ${hasNextGame ? 'lija_table_next' : ''}`}>
       <div className="lija_opponent">
         {player.getOpponent()?.isAi ? `Opponent is Crafty A.I. level ${player.getOpponent()?.aiLevel}` : 'Human opponent'}
       </div>
@@ -37,7 +39,7 @@ export default function TableEnd() {
         {winner ?
           <div className={`lija_player ${winner?.color}`}>
             <div className={`lija_piece king ${winner?.color}`} />
-            <p>{player.game.getStatusMessage()}<br />{winner?.color} is victorious</p>
+            <p>{game.getStatusMessage()}<br />{winner?.color} is victorious</p>
           </div>
           :
           <div className="lija_player">
@@ -54,11 +56,11 @@ export default function TableEnd() {
             <div className="lija_separator"></div>
             <div className="lija_play_again_join">
               Your opponent wants to play a new game with you.{' '}
-              <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Accept</a>
+              <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>{'>> '} Join new game</a>
             </div>
           </>
           :
-          <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Play again</a>
+          !game.getIsTimeOut() && <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Play again</a>
         }
       </div>
     </div>
