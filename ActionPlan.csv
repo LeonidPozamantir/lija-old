@@ -406,20 +406,82 @@ Allow to propose a revenge to the opponent,x,22/06/2010
 ,,
 "Make the new game approval button more visible, and disable this feature in case of timeout",x,22/06/2010
 ,,
-Copy the game room to the next game to keep chat history,,22/06/2010
+Copy the game room to the next game to keep chat history,nr,22/06/2010
 ,,
-Don't copy game room to early,,22/06/2010
+Don't copy game room to early,nr,22/06/2010
 ,,
-Move some logic to the game generator,,22/06/2010
+Move some logic to the game generator,nr,22/06/2010
 ,,
-Move DIC configuration to config.xml,,22/06/2010
+Move DIC configuration to config.xml,nr,22/06/2010
 ,,
-The game generator is now a service,,22/06/2010
+The game generator is now a service,nr,22/06/2010
 ,,
-Make socket a service,,22/06/2010
+Make socket a service,nr,22/06/2010
 ,,
-Update controllers to user the new socket service,,22/06/2010
+Update controllers to user the new socket service,nr,22/06/2010
 ,,
-Fix unit test,,22/06/2010
+Fix unit test,nr,22/06/2010
 ,,
-Cleanup Player model,,22/06/2010
+Cleanup Player model,nr,22/06/2010
+,,
+Refactor test suite,nr,23/06/2010
+,,
+Remove Symfony submodule,nr,23/06/2010
+,,
+Upgrade Symfony,nr,23/06/2010
+,,
+Rename LichessBundle according to new Symfony conventions,nr,23/06/2010
+,,
+Upgrade Symfony,nr,23/06/2010
+,,
+Revert Bundle renaming,nr,23/06/2010
+,,
+Add functional tests,nr,23/06/2010
+,,
+Add LichessLogger,nr,23/06/2010
+,,
+Update README,nn,23/06/2010
+,,
+Complete GameControllerTest,nr,23/06/2010
+,,
+More functional tests,x,23/06/2010
+,,
+Add multiplayer functional test,,23/06/2010
+,,
+Remove deprecated tests,,23/06/2010
+,,
+Add functional test for player synchronization,,23/06/2010
+,,
+Make synchronizer a DIC service,,23/06/2010
+,,
+Use Request instead of superglobal,,23/06/2010
+,,
+Add lichess config file,,23/06/2010
+,,
+Improve README,,23/06/2010
+,,
+Fix typo,,23/06/2010
+,,
+Move game creation logic to the Generator service,,23/06/2010
+,,
+Use Synchronizer at the begining of a game,,23/06/2010
+,,
+Change status code to 410 - Gone,,23/06/2010
+,,
+Manipulator now receives a Game instead of a Board,,23/06/2010
+,,
+Refactor PlayerController::moveAction,,23/06/2010
+,,
+Add functional tests for rematch,,23/06/2010
+,,
+Refactor PlayerController::resignAction,,23/06/2010
+,,
+Add screenshot,,23/06/2010
+,,
+Add pgn4web submodule,,23/06/2010
+,,
+Experiment pgn4web,,23/06/2010
+,,
+Upgrade Symfony,,23/06/2010
+,,
+Fix Bundles names,,23/06/2010

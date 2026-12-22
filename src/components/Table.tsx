@@ -44,12 +44,13 @@ export default function Table({
     <div className="lija_table">
       <div className="lija_opponent">
         {opponent?.isAi
-          ? <>Opponent is Crafty A.I.
+          ? <>
+            <span>Opponent is Crafty A.I.</span>
             <select className="lija_ai_level" defaultValue={selectedLevel} onChange={handleSelectLevel}>
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(level => <option key={level} value={level}>Level {level}</option>)}
             </select>
           </>
-          : 'Human opponent'}
+          : <span>Human opponent</span>}
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">
@@ -64,7 +65,7 @@ export default function Table({
       </div>
       <div className="lija_control clearfix">
         {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} onChange={handleShowChat} />Chat</label>}
-        <label className="lija_enable_animation"><input type="checkbox" checked={showAnimation} onChange={handleShowAnimation}/>Animation</label>
+        <label className="lija_enable_animation"><input type="checkbox" checked={showAnimation} onChange={handleShowAnimation} />Animation</label>
         <a className="lija_resign" title="Give up" onClick={resign}>Resign</a>
       </div>
     </div>
