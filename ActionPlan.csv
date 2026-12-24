@@ -536,8 +536,30 @@ Don't sync with an AI,nr,24/06/2010
 ,,
 Simplify chat markup,x,24/06/2010
 ,,
-Remove unused template,,24/06/2010
+Remove unused template,nn,24/06/2010
 ,,
-Add system messages to the chat room,,24/06/2010
+Add system messages to the chat room,nr,24/06/2010
 ,,
-Add performance tests,,24/06/2010
+Add performance tests,nr,24/06/2010
+,,
+Increase synchronizer timeout,nr,25/06/2010
+,,
+Move configuration to config.xml,nr,25/06/2010
+,,
+Add Synchronisation benchmark,nr,25/06/2010
+,,
+Add synchronizer.apc_prefix parameter,nr,25/06/2010
+,,
+Improve Sync benchmark with real kernel calls,nr,25/06/2010
+,,
+Add version number,x,25/06/2010
+,,
+Update assets,,25/06/2010
+,,
+"Start implementing APC persistence - aborted because APC ttl would lose the games, or we save them too with the FilePersistence",,25/06/2010
+,,
+Improve Sync benchmark with real kernel calls,,25/06/2010
+,,
+Improve Sync action and performance test,,25/06/2010
+,,
+Start refactoring the Synchronizer,,25/06/2010
