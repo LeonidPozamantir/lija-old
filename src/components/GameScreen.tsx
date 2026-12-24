@@ -58,8 +58,9 @@ export default function GameScreen({
     updateFromJson(data);
   };
 
-  const forceResignation = () => {
-    api.post(`/api/force_resign/${player?.getFullHash()}`);
+  const forceResignation = async () => {
+    const data = (await api.post(`/api/force_resign/${player?.getFullHash()}`)).data;
+    updateFromJson(data);
   };
 
   const changeAiLevel = (level: number) => {

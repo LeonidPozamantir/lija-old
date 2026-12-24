@@ -10,7 +10,7 @@ export default function OpponentStatus({
   if (isOpponentConnected) return 'Human opponent connected';
   if (isGameFinished) return 'Human opponent offline';
   return <>
-    The other player has left the game. You can force resignation to end up the game.
+    The other player has left the game. You can force resignation, or wait for him.
     <a className="force_resignation" onClick={forceResignation}>Force resignation</a>
   </>;
 };

@@ -341,9 +341,12 @@ div.lija_separator {
 
 div.lija_control {
   margin-top: 20px;
-  color: #888;
+}
+
+div.lija_control a {
   font-size: 90%;
 }
+
 div.lija_control label {
     margin-right: 1em;
     cursor: pointer;
@@ -359,7 +362,6 @@ div.lija_control a.lija_play_again {
 div.lija_control div.lija_play_again_join {
     background: url(/images/loader2.gif) center left no-repeat;
     padding-left: 45px;
-    color: #444;
 }
 div.lija_control div.lija_play_again_join a {
     margin-left: 0;

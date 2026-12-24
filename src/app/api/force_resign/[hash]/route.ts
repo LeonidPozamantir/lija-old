@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-    return new Response();
+
+    return NextResponse.json({
+        time: new Date().valueOf(),
+        events: [
+            {
+                type: 'end'
+            }
+        ]
+    });
 }

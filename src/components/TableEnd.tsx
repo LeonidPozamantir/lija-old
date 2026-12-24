@@ -72,8 +72,7 @@ export default function TableEnd({
               <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Join new game</a>
             </div>
           </>
-          :
-          !game.getIsTimeOut() && <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Rematch</a>
+          : <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Rematch</a>
         }
       </div>
     </div>
