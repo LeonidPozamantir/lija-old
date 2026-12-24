@@ -504,23 +504,23 @@ Upgrade Symfony,nr,24/06/2010
 ,,
 Change text,x,24/06/2010
 ,,
-Make player functional tests run faster,,24/06/2010
+Make player functional tests run faster,nr,24/06/2010
 ,,
-Add functional tests for player synchronization and timeout,,24/06/2010
+Add functional tests for player synchronization and timeout,nr,24/06/2010
 ,,
-Add play with anybody invitation timeout functional tests,,24/06/2010
+Add play with anybody invitation timeout functional tests,nr,24/06/2010
 ,,
-Implement invitation timeout,,24/06/2010
+Implement invitation timeout,nr,24/06/2010
 ,,
-More tests and code about synchronization and timeouts,,24/06/2010
+More tests and code about synchronization and timeouts,nr,24/06/2010
 ,,
-Detect opponent timeout while playing,,24/06/2010
+Detect opponent timeout while playing,nr,24/06/2010
 ,,
-Don't timeout finished games,,24/06/2010
+Don't timeout finished games,nr,24/06/2010
 ,,
-Upgrade Symfony2,,24/06/2010
+Upgrade Symfony2,nr,24/06/2010
 ,,
-Know if opponent is connected or not,,24/06/2010
+Know if opponent is connected or not,x,24/06/2010
 ,,
 Fix functional tests,,24/06/2010
 ,,

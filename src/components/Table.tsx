@@ -38,6 +38,8 @@ export default function Table({
 
   const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;
 
+  const isOpponentConnected = true; // TODO
+
   if (!player) return <></>;
 
   return (
@@ -50,7 +52,7 @@ export default function Table({
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(level => <option key={level} value={level}>Level {level}</option>)}
             </select>
           </>
-          : <span>Human opponent</span>}
+          : <span className="opponent_status">Human opponent {isOpponentConnected ? 'connected' : 'offline'}</span>}
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">

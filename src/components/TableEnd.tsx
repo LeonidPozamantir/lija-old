@@ -28,11 +28,16 @@ export default function TableEnd() {
 
   const game = player.game;
   const winner = game.getWinner();
+  const opponent = player.getOpponent();
+
+  const isOpponentConnected = true; // TODO
 
   return (
     <div className={`lija_table finished ${hasNextGame ? 'lija_table_next' : ''}`}>
       <div className="lija_opponent">
-        {player.getOpponent()?.isAi ? `Opponent is Crafty A.I. level ${player.getOpponent()?.aiLevel}` : 'Human opponent'}
+        {opponent?.isAi ? 
+        <span>Opponent is Crafty A.I. level ${opponent?.aiLevel}</span> : 
+        <span className="opponent_status">Human opponent {isOpponentConnected ? 'connected' : 'offline'}</span>}
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">
@@ -50,7 +55,7 @@ export default function TableEnd() {
       <div className="lija_control clearfix">
         {showEnableChat && <label className="lija_enable_chat"><input type="checkbox" checked={showChat} onChange={handleShowChat} />Chat</label>}
         <a className="lija_new_game" title="Back to homepage" href="/white">New game</a>
-        {!player.getOpponent()?.isAi &&
+        {!opponent?.isAi &&
           hasNextGame ?
           <>
             <div className="lija_separator"></div>
