@@ -4,8 +4,13 @@ import { useOptions } from "@/state/options/useOptions";
 import { usePlayer } from "@/state/usePlayer";
 import { useRouter } from "next/navigation";
 import { ChangeEvent } from "react";
+import OpponentStatus from "./OpponentStatus";
 
-export default function TableEnd() {
+export default function TableEnd({
+  forceResignation
+}: {
+  forceResignation: () => void
+}) {
 
   const router = useRouter();
 
@@ -17,7 +22,7 @@ export default function TableEnd() {
   };
 
   const handlePlayAgain = async () => {
-    const data = (await api.post<{hash?: string}>(`/api/next/${player?.getFullHash()}`)).data;
+    const data = (await api.post<{ hash?: string }>(`/api/next/${player?.getFullHash()}`)).data;
     if (data.hash) router.replace(`/game/${data.hash}`);
   };
 
@@ -35,9 +40,12 @@ export default function TableEnd() {
   return (
     <div className={`lija_table finished ${hasNextGame ? 'lija_table_next' : ''}`}>
       <div className="lija_opponent">
-        {opponent?.isAi ? 
-        <span>Opponent is Crafty A.I. level ${opponent?.aiLevel}</span> : 
-        <span className="opponent_status">Human opponent {isOpponentConnected ? 'connected' : 'offline'}</span>}
+        {opponent?.isAi
+          ? <span>Opponent is Crafty A.I. level ${opponent?.aiLevel}</span>
+          : <div className="opponent_status">
+            <OpponentStatus isOpponentConnected={isOpponentConnected} isGameFinished={player.game.isFinished} forceResignation={forceResignation} />
+          </div>
+        }
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">

@@ -2,13 +2,16 @@
 import { useOptions } from "@/state/options/useOptions";
 import { usePlayer } from "@/state/usePlayer";
 import { ChangeEvent, useEffect, useState } from "react";
+import OpponentStatus from "./OpponentStatus";
 
 export default function Table({
   resign,
-  changeAiLevel
+  changeAiLevel,
+  forceResignation
 }: {
   resign: () => void,
   changeAiLevel: (level: number) => void
+  forceResignation: () => void
 }) {
 
   const { player } = usePlayer();
@@ -38,7 +41,7 @@ export default function Table({
 
   const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;
 
-  const isOpponentConnected = true; // TODO
+  const isOpponentConnected = false; // TODO
 
   if (!player) return <></>;
 
@@ -52,7 +55,10 @@ export default function Table({
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(level => <option key={level} value={level}>Level {level}</option>)}
             </select>
           </>
-          : <span className="opponent_status">Human opponent {isOpponentConnected ? 'connected' : 'offline'}</span>}
+          : <div className="opponent_status">
+            <OpponentStatus isOpponentConnected={isOpponentConnected} isGameFinished={player.game.isFinished} forceResignation={forceResignation} />
+          </div>
+        }
       </div>
       <div className="lija_separator" />
       <div className="lija_current_player">

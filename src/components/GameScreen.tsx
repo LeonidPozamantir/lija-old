@@ -58,6 +58,10 @@ export default function GameScreen({
     updateFromJson(data);
   };
 
+  const forceResignation = () => {
+    api.post(`/api/force_resign/${player?.getFullHash()}`);
+  };
+
   const changeAiLevel = (level: number) => {
     api.post(`/api/ai_level/${player?.getFullHash()}`, { level });
   }
@@ -181,7 +185,7 @@ export default function GameScreen({
           ?
           <>
             <Cemetery player={player} position="top" />
-            {isFinished ? <TableEnd /> : <Table resign={doResign} changeAiLevel={changeAiLevel} />}
+            {isFinished ? <TableEnd forceResignation={forceResignation} /> : <Table resign={doResign} changeAiLevel={changeAiLevel} forceResignation={forceResignation} />}
             <Cemetery player={player.getOpponent()} position="bottom" />
           </>
           :

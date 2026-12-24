@@ -522,9 +522,9 @@ Upgrade Symfony2,nr,24/06/2010
 ,,
 Know if opponent is connected or not,x,24/06/2010
 ,,
-Fix functional tests,,24/06/2010
+Fix functional tests,nr,24/06/2010
 ,,
-Allow to force resign or wait when the opponent leaves the game,,24/06/2010
+Allow to force resign or wait when the opponent leaves the game,x,24/06/2010
 ,,
 Improve synchronization interactions,,24/06/2010
 ,,
