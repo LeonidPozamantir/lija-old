@@ -35,7 +35,7 @@ export default function Room({
     {showChat &&
       <>
         <ol className="lija_messages">
-          {player?.game.room?.messages.map((m, i) => <li key={i}><em className={m[0]}></em><span>{m[1]}</span></li>)}
+          {player?.game.room?.messages.map((m, i) => <li key={i} className={m[0]}>{m[1]}</li>)}
         </ol>
         <form onSubmit={handleSubmit}>
           <input className={`lija_say ${hasHint ? 'lija_hint' : ''}`}

@@ -521,19 +521,17 @@ div.lija_chat input.lija_hint {
 
 div.lija_chat ol.lija_messages li {
     margin: 0.6em 0;
+    padding-left: 18px;
+    background: left center no-repeat;
 }
-div.lija_chat ol.lija_messages em {
-    display: block;
-    float: left;
-    width: 14px;
-    height: 14px;
-    margin-right: 0.3em;
+div.lija_chat ol.lija_messages li.white {
+    background-image: url(/images/kw14.png);
 }
-div.lija_chat ol.lija_messages em.white {
-    background: url(/images/kw14.png) top left no-repeat;
-}
-div.lija_chat ol.lija_messages em.black {
+div.lija_chat ol.lija_messages li.black {
     background: url(/images/kb14.png) top left no-repeat;
+}
+div.lija_chat ol.lija_messages li.system {
+    background: url(/images/tip3.png) top left no-repeat;
 }
 
 div.lija_social {

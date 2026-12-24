@@ -13,6 +13,14 @@ export async function POST(request: Request, {
         {
           type: 'message',
           message: ['white', 'dummy message1'],
+        },
+        {
+          type: 'message',
+          message: ['black', 'dummy message2'],
+        },
+        {
+          type: 'message',
+          message: ['system', 'dummy message3'],
         }
       ]
     });
