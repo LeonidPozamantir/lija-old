@@ -1,6 +1,7 @@
 import Game from "@/entities/game";
 import Convertor from "@/lib/convertor";
 import axios from "axios";
+import PQueue from "p-queue";
 
 
 const api = axios.create({
@@ -8,7 +9,12 @@ const api = axios.create({
   withCredentials: true
 });
 
-export default api;
+const queue = new PQueue({ concurrency: 1 });
+
+const get = (...args) => queue.add(() => api.get(...args));
+const post = (...args) => queue.add(() => api.post(...args));
+
+export default { get, post };
 
 
 export const fetchGame = async (hash: string) => {

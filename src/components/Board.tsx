@@ -15,17 +15,21 @@ export default function Board({
 }: Readonly<{
   player: Player,
   checkSquareKey: string | undefined,
-  onMove: (moveData: MoveData) => void | undefined,
+  onMove: (moveData: MoveData) => Promise<void> | undefined,
   movePiece: (from: string, to: string) => void | undefined,
   options: {
     game: {
       started: boolean
     },
     player: {
-      color: string,
-      code: string
+      color?: string,
+      code: string;
+      version: number;
     },
-    possibleMoves?: Map<string, string[]>
+    possibleMoves?: Map<string, string[]>;
+    opponent: {
+      connected: boolean;
+    }
   }
 }>) {
 

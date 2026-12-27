@@ -31,7 +31,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
                 <iframe className="lija_facebook" src="http://www.facebook.com"></iframe>
               </div>
               <div className="lija_chat_wrap">
-                <Room player={player} addMessage={addMessage} />
+                <Room player={player} addMessage={addMessage} version={4 /*TODO*/} />
               </div>
             </div>
             <div id="lija">

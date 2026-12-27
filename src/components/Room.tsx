@@ -5,10 +5,12 @@ import { SubmitEvent, useState } from "react";
 
 export default function Room({
   player,
-  addMessage
+  addMessage,
+  version
 }: Readonly<{
   player?: Player
   addMessage: (message: string[]) => void
+  version: number;
 }>) {
 
   const [newMessage, setNewMessage] = useState('Talk in chat');
@@ -21,7 +23,7 @@ export default function Room({
       alert(`Max length: 140 chars. ${newMessage.length} chars used.`);
       return;
     }
-    const data = (await api.post(`/api/say/${player?.hash}`, { message: newMessage })).data;
+    const data = (await api.post(`/api/say/${player?.hash}/${version}`, { message: newMessage })).data;
     addMessage(data.events[0].message);
     setNewMessage('');
   };

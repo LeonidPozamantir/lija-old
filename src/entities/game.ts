@@ -31,8 +31,9 @@ export default class Game {
             { length: 6 },
             () => chars[Math.floor(Math.random() * chars.length)]
         ).join('');
-
+        this._room = new Room();
         this._updatedAt = Date.now();
+
     }
 
     public clone(context: CloneContext): Game {
@@ -108,9 +109,6 @@ export default class Game {
     }
     
     get room(): Room {
-        if (!this._room) {
-            this._room = new Room();
-        }
         return this._room;
     }
 

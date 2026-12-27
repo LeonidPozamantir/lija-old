@@ -2,14 +2,10 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
 
-    console.log(await request.json());
-    
     return NextResponse.json({
-        possibleMoves: [
-            ['a7', ['a6', 'a5']],
-            ['h7', ['h6', 'h5']]
-        ],
-        events: [
+        o: true,
+        v: 4,
+        e: [
             {
                 type: 'move',
                 from: 'g2',
@@ -27,6 +23,13 @@ export async function POST(request: Request) {
             {
                 type: 'check',
                 key: 'e8'
+            },
+            {
+                type: 'possible_moves',
+                possibleMoves: [
+                    ['a7', ['a6', 'a5']],
+                    ['h7', ['h6', 'h5']]
+                ],
             }
         ]
     });

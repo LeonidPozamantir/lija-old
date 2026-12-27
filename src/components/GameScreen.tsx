@@ -21,7 +21,7 @@ export default function GameScreen({
 
   const { player, actions: { movePiece, killPiece, promotePawn, end, addMessage } } = usePlayer();
 
-  const isStarted = player?.game.isStarted;
+  const isStarted = player?.game.isStarted || false;
   const isFinished = player?.game.isFinished;
 
   const [isJoinVisible, setJoinVisible] = useState(true);
@@ -40,7 +40,26 @@ export default function GameScreen({
 
   useSubscription('/user/queue/notifications', (message) => {
     const data = JSON.parse(message.body);
-    updateFromJson(data);
+    syncSuccess(data);
+  });
+
+    const [lijaData, setLijaData] = useState({
+    game: {
+      started: isStarted,
+      finished: isFinished,
+    },
+    player: {
+      color: player?.color,
+      code: 'not implemented yet',
+      version: 0
+    },
+    possibleMoves: new Map([
+      ['c6', ['b4', 'd4']], // TODO: dummy
+      ['b7', ['b2', 'b1']]
+    ]),
+    opponent: {
+      connected: true
+    }
   });
 
   const toggleJoinUrl = () => {
@@ -49,33 +68,32 @@ export default function GameScreen({
   };
 
   const sendMoveRequest = async (moveData: MoveData) => {
-    const data = (await api.post<MoveReturnData>(`/api/move/${player?.getFullHash()}`, { data: { player: player?.getFullHash(), ...moveData } })).data;
-    updateFromJson(data);
+    const data = (await api.post<MoveReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data: { player: player?.getFullHash(), ...moveData } })).data;
+    syncSuccess(data);
   };
 
   const doResign = async () => {
     const data = (await api.post(`/api/resign/${player?.getFullHash()}`)).data;
-    updateFromJson(data);
+    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v} });
+    applyEvents(data.e);
   };
 
   const forceResignation = async () => {
     const data = (await api.post(`/api/force_resign/${player?.getFullHash()}`)).data;
-    updateFromJson(data);
+    syncSuccess(data);
   };
 
   const changeAiLevel = (level: number) => {
     api.post(`/api/ai_level/${player?.getFullHash()}`, { level });
   }
 
-  const updateFromJson = (data: MoveReturnData) => {
-    if (data.possibleMoves) {
-      setLijaData({ ...lijaData, possibleMoves: new Map(data.possibleMoves) });
-      indicateTurn();
-    }
-    displayEvents(data.events);
+  const syncSuccess = (data: MoveReturnData) => {
+    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v}, opponent: { connected: data.o } });
+    applyEvents(data.e);
   };
 
-  const displayEvents = (events: EventData[]) => {
+  const applyEvents = (events: EventData[]) => {
+    
     // move first
     const moveEvent = events.find(event => event.type === 'move');
     if (moveEvent) {
@@ -103,6 +121,8 @@ export default function GameScreen({
         case 'end':
           end();
           break;
+        case 'possble_moves':
+          setLijaData({ ...lijaData, possibleMoves: new Map(event.possibleMoves) });
       }
     }
   };
@@ -137,20 +157,7 @@ export default function GameScreen({
     return () => clearInterval(interval);
   }, [player?.getOpponent()?.isAi]);
 
-  const [lijaData, setLijaData] = useState({
-    game: {
-      started: isStarted,
-      finished: isFinished,
-    },
-    player: {
-      color: player?.color,
-      code: 'not implemented yet'
-    },
-    possibleMoves: new Map([
-      ['c6', ['b4', 'd4']], // TODO: dummy
-      ['b7', ['b2', 'b1']]
-    ])
-  });
+
 
   const handlePlayWithAnybody = async (e) => {
     const data = (await api.post<{hash?: string}>(`/api/anybody/${player?.getFullHash()}`)).data;
@@ -159,8 +166,9 @@ export default function GameScreen({
   };
 
   type MoveReturnData = {
-    possibleMoves: [[string, string[]]];
-    events: EventData[];
+    o: boolean;
+    v: number;
+    e: EventData[];
   };
 
   type EventData = {
@@ -171,6 +179,7 @@ export default function GameScreen({
     toPiece?: string;
     killed?: string;
     message: string[];
+    possibleMoves?: Map<string, string[]>;
   };
 
 
