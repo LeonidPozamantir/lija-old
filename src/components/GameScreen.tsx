@@ -100,12 +100,10 @@ export default function GameScreen({
     if (possibleMoveEvent) {
       setLijaData({ ...lijaData, possibleMoves: new Map(possibleMoveEvent.possibleMoves) });
       indicateTurn();
-      events = events.filter(event => event !== possibleMoveEvent);
     }
     const messageEvent = events.find(event => event.type === 'message');
     if (messageEvent) {
       addMessage(messageEvent.message);
-      events = events.filter(event => event !== messageEvent);
     }
 
     // move first
@@ -132,6 +130,7 @@ export default function GameScreen({
         case 'end':
           end();
           break;
+        default:
       }
     }
   };

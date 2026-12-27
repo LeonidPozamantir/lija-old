@@ -584,15 +584,15 @@ Remove deprecated tests,nr,27/06/2010
 ,,
 Fix lazy evaluation of synchronization url,x,27/06/2010
 ,,
-Remove deprecated apc_prefix parameter,,27/06/2010
+Remove deprecated apc_prefix parameter,nr,27/06/2010
 ,,
-Optimize inclusions,,27/06/2010
+Optimize inclusions,nr,27/06/2010
 ,,
-Synchronize when moving or talking,,27/06/2010
+Synchronize when moving or talking,nr,27/06/2010
 ,,
-Update assets,,27/06/2010
+Update assets,nr,27/06/2010
 ,,
-Fix issue when receiving tons of sync events,,27/06/2010
+Fix issue when receiving tons of sync events,x,27/06/2010
 ,,
 Handle out of bounds events,,27/06/2010
 ,,
