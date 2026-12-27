@@ -576,13 +576,13 @@ Apply possible moves immediatly,x,26/06/2010
 ,,
 "More client and server refactoring, preparing 1.2",x,27/06/2010
 ,,
-Remove socket system,,27/06/2010
+Remove socket system,nr,27/06/2010
 ,,
-Fix PlayerControler->resign functional test,,27/06/2010
+Fix PlayerControler->resign functional test,nr,27/06/2010
 ,,
-Remove deprecated tests,,27/06/2010
+Remove deprecated tests,nr,27/06/2010
 ,,
-Fix lazy evaluation of synchronization url,,27/06/2010
+Fix lazy evaluation of synchronization url,x,27/06/2010
 ,,
 Remove deprecated apc_prefix parameter,,27/06/2010
 ,,

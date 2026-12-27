@@ -68,7 +68,7 @@ export default function GameScreen({
   };
 
   const sendMoveRequest = async (moveData: MoveData) => {
-    syncUrl(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, () => {
+    syncUrl<MoveData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, () => {
       if (player?.getOpponent()?.isAi) {
         syncUrl(`/api/sync/${player?.getFullHash()}/${lijaData.player.version}`, null, {});
       }
@@ -87,10 +87,10 @@ export default function GameScreen({
     api.post(`/api/ai_level/${player?.getFullHash()}`, { level });
   }
 
-  const syncUrl = async (url: string, callback: (() => void) | null, data: T) => {
-    const syncData = (await api.post<SyncReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data })).data;
-    setLijaData({ ...lijaData, player: {...lijaData.player, version: syncData.v}, opponent: { connected: syncData.o } });
-    applyEvents(syncData.e);
+  const syncUrl = async <T,>(url: string, callback: (() => void) | null, postData: T) => {
+    const data = (await api.post<SyncReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data: postData })).data;
+    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v}, opponent: { connected: data.o } });
+    applyEvents(data.e);
     if (callback) callback();
   };
 
