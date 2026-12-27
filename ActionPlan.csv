@@ -573,3 +573,39 @@ Add benchmarks,nr,26/06/2010
 Reduce bandwidth,nr,26/06/2010
 ,,
 Apply possible moves immediatly,x,26/06/2010
+,,
+"More client and server refactoring, preparing 1.2",x,27/06/2010
+,,
+Remove socket system,,27/06/2010
+,,
+Fix PlayerControler->resign functional test,,27/06/2010
+,,
+Remove deprecated tests,,27/06/2010
+,,
+Fix lazy evaluation of synchronization url,,27/06/2010
+,,
+Remove deprecated apc_prefix parameter,,27/06/2010
+,,
+Optimize inclusions,,27/06/2010
+,,
+Synchronize when moving or talking,,27/06/2010
+,,
+Update assets,,27/06/2010
+,,
+Fix issue when receiving tons of sync events,,27/06/2010
+,,
+Handle out of bounds events,,27/06/2010
+,,
+Fix issue when giving mate eating a piece,,27/06/2010
+,,
+Update stylesheet,,27/06/2010
+,,
+Fix markup,,27/06/2010
+,,
+Fix synchronization with AI,,27/06/2010
+,,
+Reduce sync timeout,,27/06/2010
+,,
+Fix event rotation,,27/06/2010
+,,
+Fix duplicated room messages,,27/06/2010

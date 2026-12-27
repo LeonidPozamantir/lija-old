@@ -24,7 +24,7 @@ export default function ClientLayout({ elapsedMs, children }: { elapsedMs: numbe
           <div className="content">
             <div className="header">
               <h1>
-                <Link className="site_title" href="/">Lija</Link><span className="lija_version">1.1</span>
+                <Link className="site_title" href="/">Lija</Link><span className="lija_version">1.2</span>
               </h1>
               <div className="lija_social">
                 <a href="http://twitter.com/" className="lija_tweet" target="blank">Tweet</a>

@@ -23,7 +23,7 @@ export default function Room({
       alert(`Max length: 140 chars. ${newMessage.length} chars used.`);
       return;
     }
-    const data = (await api.post(`/api/say/${player?.hash}/${version}`, { message: newMessage })).data;
+    const data = (await api.post(`/api/say/${player?.hash}/${version}`, { message: newMessage })).data; // TODO: should be done through syncUrl in GameScreen
     addMessage(data.events[0].message);
     setNewMessage('');
   };

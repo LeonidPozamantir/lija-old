@@ -11,8 +11,8 @@ const api = axios.create({
 
 const queue = new PQueue({ concurrency: 1 });
 
-const get = (...args) => queue.add(() => api.get(...args));
-const post = (...args) => queue.add(() => api.post(...args));
+const get = <T>(...args) => queue.add(() => api.get<T>(...args));
+const post = <T>(...args) => queue.add(() => api.post<T>(...args));
 
 export default { get, post };
 

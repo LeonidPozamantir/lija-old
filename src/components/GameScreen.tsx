@@ -68,28 +68,30 @@ export default function GameScreen({
   };
 
   const sendMoveRequest = async (moveData: MoveData) => {
-    const data = (await api.post<MoveReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data: { player: player?.getFullHash(), ...moveData } })).data;
-    syncSuccess(data);
+    syncUrl(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, () => {
+      if (player?.getOpponent()?.isAi) {
+        syncUrl(`/api/sync/${player?.getFullHash()}/${lijaData.player.version}`, null, {});
+      }
+    }, moveData);
   };
 
   const doResign = async () => {
-    const data = (await api.post(`/api/resign/${player?.getFullHash()}`)).data;
-    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v} });
-    applyEvents(data.e);
+    syncUrl(`/api/resign/${player?.getFullHash()}/${lijaData.player.version}`, null, {});
   };
 
   const forceResignation = async () => {
-    const data = (await api.post(`/api/force_resign/${player?.getFullHash()}`)).data;
-    syncSuccess(data);
+    syncUrl(`/api/force_resign/${player?.getFullHash()}`, null, {});
   };
 
   const changeAiLevel = (level: number) => {
     api.post(`/api/ai_level/${player?.getFullHash()}`, { level });
   }
 
-  const syncSuccess = (data: MoveReturnData) => {
-    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v}, opponent: { connected: data.o } });
-    applyEvents(data.e);
+  const syncUrl = async (url: string, callback: (() => void) | null, data: T) => {
+    const syncData = (await api.post<SyncReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data })).data;
+    setLijaData({ ...lijaData, player: {...lijaData.player, version: syncData.v}, opponent: { connected: syncData.o } });
+    applyEvents(syncData.e);
+    if (callback) callback();
   };
 
   const applyEvents = (events: EventData[]) => {
@@ -99,6 +101,11 @@ export default function GameScreen({
       setLijaData({ ...lijaData, possibleMoves: new Map(possibleMoveEvent.possibleMoves) });
       indicateTurn();
       events = events.filter(event => event !== possibleMoveEvent);
+    }
+    const messageEvent = events.find(event => event.type === 'message');
+    if (messageEvent) {
+      addMessage(messageEvent.message);
+      events = events.filter(event => event !== messageEvent);
     }
 
     // move first
@@ -110,9 +117,6 @@ export default function GameScreen({
 
     for (const event of events) {
       switch (event.type) {
-        case 'message':
-          addMessage(event.message);
-          break;
         case 'promotion':
           promotePawn(event.key!, event.toPiece!);
           break;
@@ -170,7 +174,7 @@ export default function GameScreen({
     else router.replace('/waitAnybody/');
   };
 
-  type MoveReturnData = {
+  type SyncReturnData = {
     o: boolean;
     v: number;
     e: EventData[];

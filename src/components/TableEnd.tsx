@@ -22,7 +22,7 @@ export default function TableEnd({
   };
 
   const handlePlayAgain = async () => {
-    const data = (await api.post<{ hash?: string }>(`/api/next/${player?.getFullHash()}`)).data;
+    const data = (await api.post<{ hash?: string }>(`/api/rematch/${player?.getFullHash()}`)).data;
     if (data.hash) router.replace(`/game/${data.hash}`);
   };
 
@@ -72,7 +72,7 @@ export default function TableEnd({
               <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Join new game</a>
             </div>
           </>
-          : <a className="lija_play_again" title="Play with the same opponent again" onClick={handlePlayAgain}>Rematch</a>
+          : <a className="lija_rematch" title="Play with the same opponent again" onClick={handlePlayAgain}>Rematch</a>
         }
       </div>
     </div>
