@@ -594,9 +594,9 @@ Update assets,nr,27/06/2010
 ,,
 Fix issue when receiving tons of sync events,x,27/06/2010
 ,,
-Handle out of bounds events,,27/06/2010
+Handle out of bounds events,nr,27/06/2010
 ,,
-Fix issue when giving mate eating a piece,,27/06/2010
+Fix issue when giving mate eating a piece,x,27/06/2010
 ,,
 Update stylesheet,,27/06/2010
 ,,

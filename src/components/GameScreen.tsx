@@ -43,7 +43,7 @@ export default function GameScreen({
     syncSuccess(data);
   });
 
-    const [lijaData, setLijaData] = useState({
+  const [lijaData, setLijaData] = useState({
     game: {
       started: isStarted,
       finished: isFinished,
@@ -89,7 +89,7 @@ export default function GameScreen({
 
   const syncUrl = async <T,>(url: string, callback: (() => void) | null, postData: T) => {
     const data = (await api.post<SyncReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data: postData })).data;
-    setLijaData({ ...lijaData, player: {...lijaData.player, version: data.v}, opponent: { connected: data.o } });
+    setLijaData({ ...lijaData, player: { ...lijaData.player, version: data.v }, opponent: { connected: data.o } });
     applyEvents(data.e);
     if (callback) callback();
   };
@@ -168,7 +168,7 @@ export default function GameScreen({
 
 
   const handlePlayWithAnybody = async (e) => {
-    const data = (await api.post<{hash?: string}>(`/api/anybody/${player?.getFullHash()}`)).data;
+    const data = (await api.post<{ hash?: string }>(`/api/anybody/${player?.getFullHash()}`)).data;
     if (data.hash) router.replace(`/game/${data.hash}`);
     else router.replace('/waitAnybody/');
   };
@@ -198,12 +198,14 @@ export default function GameScreen({
         <Board player={player} checkSquareKey={checkSquareKey} onMove={sendMoveRequest} movePiece={movePiece} options={lijaData} />
         {!playerPageFlag && <Link href={`/${player.getOpponent()!.color}`} className="lija_exchange" title="Change position"></Link>}
       </div>
-      <div className="lija_table_wrap">
+      <div className="lija_ground">
         {playerPageFlag
           ?
           <>
             <Cemetery player={player} position="top" />
-            {isFinished ? <TableEnd forceResignation={forceResignation} /> : <Table resign={doResign} changeAiLevel={changeAiLevel} forceResignation={forceResignation} />}
+            <div className="lija_table_wrap">
+              {isFinished ? <TableEnd forceResignation={forceResignation} /> : <Table resign={doResign} changeAiLevel={changeAiLevel} forceResignation={forceResignation} />}
+            </div>
             <Cemetery player={player.getOpponent()} position="bottom" />
           </>
           :

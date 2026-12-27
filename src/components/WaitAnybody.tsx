@@ -16,7 +16,7 @@ export default function WaitAnybody() {
       <div className="lija_board_wrap">
         <Board player={player} />
       </div>
-      <div className="lija_table_wrap">
+      <div className="lija_ground">
         <div className="lija_table_wait_anybody">
           Waiting for an opponent
         </div>

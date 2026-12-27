@@ -16,7 +16,7 @@ export default function WaitNext() {
       <div className="lija_board_wrap">
         <Board player={player} />
       </div>
-      <div className="lija_table_wrap">
+      <div className="lija_ground">
         <div className="lija_table_wait_next">
           Waiting for your previous opponent
         </div>
