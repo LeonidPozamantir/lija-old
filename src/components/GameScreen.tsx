@@ -93,7 +93,14 @@ export default function GameScreen({
   };
 
   const applyEvents = (events: EventData[]) => {
-    
+    // apply and overwrite possible_moves
+    const possibleMoveEvent = events.find(event => event.type === 'possible_moves');
+    if (possibleMoveEvent) {
+      setLijaData({ ...lijaData, possibleMoves: new Map(possibleMoveEvent.possibleMoves) });
+      indicateTurn();
+      events = events.filter(event => event !== possibleMoveEvent);
+    }
+
     // move first
     const moveEvent = events.find(event => event.type === 'move');
     if (moveEvent) {
@@ -121,8 +128,6 @@ export default function GameScreen({
         case 'end':
           end();
           break;
-        case 'possble_moves':
-          setLijaData({ ...lijaData, possibleMoves: new Map(event.possibleMoves) });
       }
     }
   };

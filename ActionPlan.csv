@@ -570,6 +570,6 @@ Add benchmarks,nr,26/06/2010
 ,,
 "Complete refactoring of client server communication, trying to eliminate the 0.1% terrible bug.",x,26/06/2010
 ,,
-Reduce bandwidth,,26/06/2010
+Reduce bandwidth,nr,26/06/2010
 ,,
-Apply possible moves immediatly,,26/06/2010
+Apply possible moves immediatly,x,26/06/2010
