@@ -614,21 +614,21 @@ Add PreKernelCache layer to handle 90% of the requests in 0.1ms. Requires APC.,x
 ,,
 Increase sync rate,x,28/06/2010
 ,,
-Add events for forceResignAction,,28/06/2010
+Add events for forceResignAction,nr,28/06/2010
 ,,
-Upgrade Symfony2,,28/06/2010
+Upgrade Symfony2,nr,28/06/2010
 ,,
-Fixes for latest Symfony2 DIC,,28/06/2010
+Fixes for latest Symfony2 DIC,nr,28/06/2010
 ,,
-Fix prekernel cache path info on production,,28/06/2010
+Fix prekernel cache path info on production,nr,28/06/2010
 ,,
-Remove unused symlink,,28/06/2010
+Remove unused symlink,nr,28/06/2010
 ,,
-Update assets,,28/06/2010
+Update assets,nr,28/06/2010
 ,,
-Comment PreKernelCache.php,,28/06/2010
+Comment PreKernelCache.php,nr,28/06/2010
 ,,
-Fix aborted ajax request when joining anybody,,28/06/2010
+Fix aborted ajax request when joining anybody,x,28/06/2010
 ,,
 Fix typo,,28/06/2010
 ,,
