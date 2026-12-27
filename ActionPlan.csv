@@ -630,11 +630,11 @@ Comment PreKernelCache.php,nr,28/06/2010
 ,,
 Fix aborted ajax request when joining anybody,x,28/06/2010
 ,,
-Fix typo,,28/06/2010
+Fix typo,nr,28/06/2010
 ,,
-Mention APC in the readme,,28/06/2010
+Mention APC in the readme,nr,28/06/2010
 ,,
-Remove a useless link,,28/06/2010
+Remove a useless link,x,28/06/2010
 ,,
 Change footer text,,28/06/2010
 ,,
