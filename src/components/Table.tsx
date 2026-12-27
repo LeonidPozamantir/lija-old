@@ -39,7 +39,7 @@ export default function Table({
     setShowAnimation(event.target.checked);
   };
 
-  const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;
+  const showEnableChat = !player?.getOpponent()?.isAi;
 
   const isOpponentConnected = false; // TODO
 

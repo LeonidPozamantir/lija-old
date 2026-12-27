@@ -598,11 +598,11 @@ Handle out of bounds events,nr,27/06/2010
 ,,
 Fix issue when giving mate eating a piece,x,27/06/2010
 ,,
-Update stylesheet,,27/06/2010
+Update stylesheet,nr,27/06/2010
 ,,
-Fix markup,,27/06/2010
+Fix markup,nn,27/06/2010
 ,,
-Fix synchronization with AI,,27/06/2010
+Fix synchronization with AI,x,27/06/2010
 ,,
 Reduce sync timeout,,27/06/2010
 ,,

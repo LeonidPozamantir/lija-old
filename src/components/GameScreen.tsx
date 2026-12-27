@@ -70,7 +70,7 @@ export default function GameScreen({
   const sendMoveRequest = async (moveData: MoveData) => {
     syncUrl<MoveData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, () => {
       if (player?.getOpponent()?.isAi) {
-        syncUrl(`/api/sync/${player?.getFullHash()}/${lijaData.player.version}`, null, {});
+        setTimeout(() => syncUrl(`/api/sync/${player?.getFullHash()}/${lijaData.player.version}`, null, {}), 1500); // TODO
       }
     }, moveData);
   };
