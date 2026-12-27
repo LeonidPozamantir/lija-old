@@ -90,7 +90,7 @@ export default function GameScreen({
   const syncUrl = async <T,>(url: string, callback: (() => void) | null, postData: T) => {
     const data = (await api.post<SyncReturnData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, { data: postData })).data;
     setLijaData({ ...lijaData, opponent: { connected: data.o } });
-    if (data.v) {
+    if (data.v && data.v !== lijaData.player.version) {
       setLijaData({ ...lijaData, player: { ...lijaData.player, version: data.v } });
       applyEvents(data.e);
     }

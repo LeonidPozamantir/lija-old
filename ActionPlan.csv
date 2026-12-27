@@ -612,7 +612,7 @@ Fix duplicated room messages,nn?,27/06/2010
 ,,
 Add PreKernelCache layer to handle 90% of the requests in 0.1ms. Requires APC.,x,28/06/2010
 ,,
-Increase sync rate,,28/06/2010
+Increase sync rate,x,28/06/2010
 ,,
 Add events for forceResignAction,,28/06/2010
 ,,
