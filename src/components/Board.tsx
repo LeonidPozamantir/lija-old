@@ -44,6 +44,9 @@ export default function Board({
   
   const board = player.game.board;
   let squares = board?.squares;
+  const isGameStarted = player.game.isStarted;
+  const turnPlayer = player.game.getTurnPlayer();
+
   if (player.isBlack()) {
     squares = new Map([...squares].reverse());
   }
@@ -151,7 +154,7 @@ export default function Board({
         onPointerLeave={() => onSquarePointerLeave(square)}
       >
         <div className="ljsi"></div>
-        {piece && <div
+        {piece && (isGameStarted || piece.player === player) && <div
           className={`lija_piece ${piece.getClass().toLowerCase()} ${piece.getColor()} ${pieceMoving === square.key ? 'moving' : ''}`}
         >
         </div>}
