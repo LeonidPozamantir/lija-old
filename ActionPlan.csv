@@ -604,8 +604,40 @@ Fix markup,nn,27/06/2010
 ,,
 Fix synchronization with AI,x,27/06/2010
 ,,
-Reduce sync timeout,,27/06/2010
+Reduce sync timeout,nr,27/06/2010
 ,,
-Fix event rotation,,27/06/2010
+Fix event rotation,nr,27/06/2010
 ,,
-Fix duplicated room messages,,27/06/2010
+Fix duplicated room messages,nn?,27/06/2010
+,,
+Add PreKernelCache layer to handle 90% of the requests in 0.1ms. Requires APC.,x,28/06/2010
+,,
+Increase sync rate,,28/06/2010
+,,
+Add events for forceResignAction,,28/06/2010
+,,
+Upgrade Symfony2,,28/06/2010
+,,
+Fixes for latest Symfony2 DIC,,28/06/2010
+,,
+Fix prekernel cache path info on production,,28/06/2010
+,,
+Remove unused symlink,,28/06/2010
+,,
+Update assets,,28/06/2010
+,,
+Comment PreKernelCache.php,,28/06/2010
+,,
+Fix aborted ajax request when joining anybody,,28/06/2010
+,,
+Fix typo,,28/06/2010
+,,
+Mention APC in the readme,,28/06/2010
+,,
+Remove a useless link,,28/06/2010
+,,
+Change footer text,,28/06/2010
+,,
+Don't show other player pieces while game ain't started,,28/06/2010
+,,
+"Refactor the way users invite a friend, an Ai, anybody or the previous opponent for rematch",,28/06/2010
