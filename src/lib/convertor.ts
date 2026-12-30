@@ -27,6 +27,7 @@ type PlayerData = {
 export type GameData = {
     hash: string;
     isStarted: boolean;
+    isFinished: boolean;
     creator: string;
     players: Record<string, PlayerData>;
     updatedAt: number;
@@ -47,6 +48,7 @@ export default class Convertor {
 
         this.setHash(game, gameData.hash);
         game.isStarted = gameData.isStarted;
+        game.isFinished = gameData.isFinished;
         game.updatedAt = gameData.updatedAt;
         game.players = Object.fromEntries(
             Object.entries(gameData.players).map(([color, playerData]) => [

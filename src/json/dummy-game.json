@@ -1,6 +1,7 @@
 {
   "hash": "abcdef",
   "isStarted": true,
+  "isFinished": false,
   "creator": "white",
   "players": {
     "white": {

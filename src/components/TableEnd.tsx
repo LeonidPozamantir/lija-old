@@ -22,8 +22,9 @@ export default function TableEnd({
   };
 
   const handlePlayAgain = async () => {
-    const data = (await api.post<{ hash?: string }>(`/api/rematch/${player?.getFullHash()}`)).data;
-    if (data.hash) router.replace(`/game/${data.hash}`);
+    const data = (await api.post<{ game?: {hash: string}, player?: {hash: string, previousHash: string} }>(`/api/rematch/${player?.getFullHash()}`)).data;
+    if (data.game) router.replace(`/game/${data.game.hash}`);
+    else if (data.player) router.replace(`/rematch/${data.player.hash}/${data.player.previousHash}`);
   };
 
   const showEnableChat = player?.game.room?.messages && player?.game.room?.messages.length > 0;

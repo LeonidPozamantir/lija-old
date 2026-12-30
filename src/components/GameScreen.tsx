@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 
 import Board from "./Board";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { usePlayer } from "@/state/usePlayer";
@@ -11,11 +10,7 @@ import Cemetery from "./Cemetery";
 import Table from "./Table";
 import TableEnd from "./TableEnd";
 
-export default function GameScreen({
-  playerPageFlag = false
-}: {
-  playerPageFlag?: boolean
-}) {
+export default function GameScreen() {
 
   const t = useTranslations();
 
@@ -24,7 +19,6 @@ export default function GameScreen({
   const isStarted = player?.game.isStarted || false;
   const isFinished = player?.game.isFinished;
 
-  const [isJoinVisible, setJoinVisible] = useState(true);
   const [isMyTurn, setIsMyTurn] = useState<boolean>(true);
   const [checkSquareKey, setCheckSquareKey] = useState<string>('');
   const [initialTitle, setInitialTitle] = useState(document.title);
@@ -61,11 +55,6 @@ export default function GameScreen({
       connected: true
     }
   });
-
-  const toggleJoinUrl = () => {
-    if (isStarted) return;
-    setJoinVisible(x => !x);
-  };
 
   const sendMoveRequest = async (moveData: MoveData) => {
     syncUrl<MoveData>(`/api/move/${player?.getFullHash()}/${lijaData.player.version}`, () => {
@@ -170,11 +159,7 @@ export default function GameScreen({
 
 
 
-  const handlePlayWithAnybody = async (e) => {
-    const data = (await api.post<{ hash?: string }>(`/api/anybody/${player?.getFullHash()}`)).data;
-    if (data.hash) router.replace(`/game/${data.hash}`);
-    else router.replace('/waitAnybody/');
-  };
+  
 
   type SyncReturnData = {
     o: boolean;
@@ -196,34 +181,18 @@ export default function GameScreen({
 
   if (!player) return <></>;
   return (
-    <div className={`lija_game ${!playerPageFlag ? 'lija_game_not_started' : ''} clearfix lija_player_${player.color} ${isMyTurn ? 'my_turn' : ''}`}>
+    <div className={`lija_game clearfix lija_player_${player.color} ${isMyTurn ? 'my_turn' : ''}`}>
       <div className="lija_board_wrap">
         <Board player={player} checkSquareKey={checkSquareKey} onMove={sendMoveRequest} movePiece={movePiece} options={lijaData} />
-        {!playerPageFlag && <Link href={`/${player.getOpponent()!.color}`} className="lija_exchange" title="Change position"></Link>}
       </div>
       <div className="lija_ground">
-        {playerPageFlag
-          ?
-          <>
-            <Cemetery player={player} position="top" />
-            <div className="lija_table_wrap">
-              {isFinished ? <TableEnd forceResignation={forceResignation} /> : <Table resign={doResign} changeAiLevel={changeAiLevel} forceResignation={forceResignation} />}
-            </div>
-            <Cemetery player={player.getOpponent()} position="bottom" />
-          </>
-          :
-          <div className="lija_table lija_table_not_started">
-            <a onClick={toggleJoinUrl} className="lija_button lija_toggle_join_url" title="Invite a friend to play with you">Play with a friend</a>
-            {isJoinVisible &&
-              <div className="lija_join_url">
-                <p>To invite someone to play, give this url:</p>
-                <span><a href={`/game/${player.game.hash}`}></a></span>
-                <a href={`/ai/${player.getFullHash()}`} className="lija_button" title="Challenge the artificial intelligence">Play with the machine</a>
-                <a onClick={handlePlayWithAnybody} className="lija_button" title="Pick a random human opponent">Play with anybody</a>
-              </div>
-            }
+        <>
+          <Cemetery player={player} position="top" />
+          <div className="lija_table_wrap">
+            {isFinished ? <TableEnd forceResignation={forceResignation} /> : <Table resign={doResign} changeAiLevel={changeAiLevel} forceResignation={forceResignation} />}
           </div>
-        }
+          <Cemetery player={player.getOpponent()} position="bottom" />
+        </>
       </div>
     </div>
   );
